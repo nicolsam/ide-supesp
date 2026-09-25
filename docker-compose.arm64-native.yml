@@ -1,0 +1,14 @@
+services:
+  # Use this only after setting ARM64-capable image tags in .env for every
+  # service. The default PostGIS and OSGeo GeoServer images are not ARM64.
+  postgis:
+    platform: linux/arm64
+
+  geoserver:
+    platform: linux/arm64
+
+  elasticsearch:
+    platform: linux/arm64
+
+  geonetwork:
+    platform: linux/arm64
