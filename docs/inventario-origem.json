@@ -1,0 +1,1162 @@
+[
+  {
+    "arquivo": ".env",
+    "bytes": 538,
+    "destino": "excluído: configuração privada/exemplo legado"
+  },
+  {
+    "arquivo": ".env.example",
+    "bytes": 312,
+    "destino": "excluído: configuração privada/exemplo legado"
+  },
+  {
+    "arquivo": "Code_Generated_Image (3).png",
+    "bytes": 488795,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "Corporate_icon_IDE_SUPESP.jpeg",
+    "bytes": 1689188,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "Corporate_icon_IDE_SUPESP.png",
+    "bytes": 177042,
+    "destino": "incluído"
+  },
+  {
+    "arquivo": "DIESP_nano_v3.jpg",
+    "bytes": 584103,
+    "destino": "incluído"
+  },
+  {
+    "arquivo": "DIESP_nano_v3.png",
+    "bytes": 7218350,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "favicon.ico",
+    "bytes": 177042,
+    "destino": "incluído"
+  },
+  {
+    "arquivo": "Formulário Modelo_ Política de Software (1).docx",
+    "bytes": 393785,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "Formulário Modelo_ Política de Software (1)_original_backup.docx",
+    "bytes": 393785,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "Formulário Modelo_ Política de Software - Preenchido.docx",
+    "bytes": 409367,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "index.html",
+    "bytes": 83328,
+    "destino": "refatorado"
+  },
+  {
+    "arquivo": "js/camadas_data.js",
+    "bytes": 30284276,
+    "destino": "refatorado"
+  },
+  {
+    "arquivo": "js/config.js",
+    "bytes": 20571,
+    "destino": "refatorado"
+  },
+  {
+    "arquivo": "js/layer_manager.js",
+    "bytes": 86587,
+    "destino": "refatorado"
+  },
+  {
+    "arquivo": "js/map_core.js",
+    "bytes": 9829,
+    "destino": "refatorado"
+  },
+  {
+    "arquivo": "js/ui_controller.js",
+    "bytes": 159632,
+    "destino": "refatorado"
+  },
+  {
+    "arquivo": "lib/geopackage.min.js",
+    "bytes": 1036137,
+    "destino": "incluído"
+  },
+  {
+    "arquivo": "lib/georaster-layer-for-leaflet.min.js",
+    "bytes": 485051,
+    "destino": "incluído"
+  },
+  {
+    "arquivo": "lib/georaster.browser.bundle.min.js",
+    "bytes": 580051,
+    "destino": "incluído"
+  },
+  {
+    "arquivo": "lib/leaflet-side-by-side.js",
+    "bytes": 10952,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "lib/leaflet.featuregroup.subgroup.js",
+    "bytes": 2194,
+    "destino": "incluído"
+  },
+  {
+    "arquivo": "lib/leaflet.markercluster.js",
+    "bytes": 34086,
+    "destino": "incluído"
+  },
+  {
+    "arquivo": "lib/MarkerCluster.css",
+    "bytes": 872,
+    "destino": "incluído"
+  },
+  {
+    "arquivo": "lib/MarkerCluster.Default.css",
+    "bytes": 1287,
+    "destino": "incluído"
+  },
+  {
+    "arquivo": "lib/proj4.js",
+    "bytes": 89888,
+    "destino": "incluído"
+  },
+  {
+    "arquivo": "lib/shpwrite.js",
+    "bytes": 219935,
+    "destino": "incluído"
+  },
+  {
+    "arquivo": "Logo_governo estado.png",
+    "bytes": 30525,
+    "destino": "incluído"
+  },
+  {
+    "arquivo": "Logo_supesp.png",
+    "bytes": 87476,
+    "destino": "incluído"
+  },
+  {
+    "arquivo": "quadrantes_interior.geojson",
+    "bytes": 1196915,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "quadrantes_interior_individualizados.geojson",
+    "bytes": 3189443,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "quadrantes_interior_individualizados.gpkg",
+    "bytes": 1863680,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "quadrantes_interior_individualizados_R1.geojson",
+    "bytes": 4391395,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "quadrantes_interior_individualizados_R1_ocorrencias.json",
+    "bytes": 30816,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "quadrantes_seguro_fortaleza_rmf.geojson",
+    "bytes": 728120,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "quadrantes_seguro_fortaleza_rmf.gpkg",
+    "bytes": 2924544,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "quadrantes_seguro_fortaleza_rmf_individualizado.gpkg",
+    "bytes": 5799936,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "quadrantes_seguro_fortaleza_rmf_individualizado_R1.geojson",
+    "bytes": 6296904,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "quadrantes_seguro_fortaleza_rmf_individualizado_R1_ocorrencias.json",
+    "bytes": 48934,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "Relatorio_Evidencias_Visuais_Individualizacao_Quadrantes.docx",
+    "bytes": 2629951,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "Relatorio_Evidencias_Visuais_Individualizacao_Quadrantes_Interior.doc",
+    "bytes": 2358772,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "Relatorio_Evidencias_Visuais_Individualizacao_Quadrantes_Interior.docx",
+    "bytes": 2358772,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "Relatorio_Evidencias_Visuais_Individualizacao_Quadrantes_Interior_R1.doc",
+    "bytes": 1937287,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "Relatorio_Evidencias_Visuais_Individualizacao_Quadrantes_Interior_R1.docx",
+    "bytes": 1937287,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "Relatorio_Evidencias_Visuais_Individualizacao_Quadrantes_R1.doc",
+    "bytes": 1994447,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "Relatorio_Evidencias_Visuais_Individualizacao_Quadrantes_R1.docx",
+    "bytes": 1994447,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/__pycache__/cdp_helper.cpython-314.pyc",
+    "bytes": 9145,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/__pycache__/debug_hierarchy.cpython-314.pyc",
+    "bytes": 6123,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/__pycache__/diagnose_layers.cpython-314.pyc",
+    "bytes": 7286,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/__pycache__/test_fresh_height.cpython-314.pyc",
+    "bytes": 5548,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/__pycache__/test_localhost_final.cpython-314.pyc",
+    "bytes": 11831,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/__pycache__/verify_all_adjustments.cpython-314.pyc",
+    "bytes": 12251,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/analyze_copac_match.py",
+    "bytes": 2653,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/analyze_r1_gaps.py",
+    "bytes": 2731,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/build_camadas_data.py",
+    "bytes": 3022,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/build_err.txt",
+    "bytes": 64043,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/build_final_gpkg_10m.py",
+    "bytes": 7976,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/build_interior_individualizados.py",
+    "bytes": 8960,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/build_standalone.py",
+    "bytes": 9306,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/calc_comparative_stats.py",
+    "bytes": 4755,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/calc_school_crimes.py",
+    "bytes": 1560,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/capture_ogc.py",
+    "bytes": 1282,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/capture_scroll_sidebar.py",
+    "bytes": 1387,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/capture_sections_collapsed.py",
+    "bytes": 1689,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/cdp_helper.py",
+    "bytes": 6082,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/check_80.py",
+    "bytes": 306,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/check_caucaia_geom.py",
+    "bytes": 399,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/check_caucaia_gpkg.py",
+    "bytes": 323,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/check_interior_keys.py",
+    "bytes": 1291,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/check_interior_orcrims.py",
+    "bytes": 594,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/check_layers.py",
+    "bytes": 235,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/check_none.py",
+    "bytes": 519,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/check_risp_sul.py",
+    "bytes": 1213,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/check_tags.py",
+    "bytes": 1235,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/chrome_sbs_test.png",
+    "bytes": 914992,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/compare_closing_radii.py",
+    "bytes": 2063,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/compare_rmf.py",
+    "bytes": 504,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/debug_filter.py",
+    "bytes": 3313,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/debug_hierarchy.py",
+    "bytes": 3490,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/debug_initmap.py",
+    "bytes": 3752,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/debug_tabs.py",
+    "bytes": 623,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/diagnose_layers.py",
+    "bytes": 4589,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/dist_histogram.py",
+    "bytes": 1310,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/err_out.txt",
+    "bytes": 1517,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/execute_study_copac_update.py",
+    "bytes": 29395,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/figures_r1/figura_r1_interior_nordeste.png",
+    "bytes": 502401,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/figures_r1/figura_r1_interior_norte.png",
+    "bytes": 505745,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/figures_r1/figura_r1_interior_sudeste.png",
+    "bytes": 511942,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/figures_r1/figura_r1_interior_sul.png",
+    "bytes": 515734,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/figures_r1/figura_r1_rmf_capital_leste.png",
+    "bytes": 530311,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/figures_r1/figura_r1_rmf_capital_oeste.png",
+    "bytes": 477033,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/figures_r1/figura_r1_rmf_leste.png",
+    "bytes": 518338,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/figures_r1/figura_r1_rmf_oeste.png",
+    "bytes": 571349,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/fill_formulario.py",
+    "bytes": 60519,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/fill_new_doc_exact_format.py",
+    "bytes": 57773,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/find_all_layer_escolas.py",
+    "bytes": 522,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/find_all_scripts.py",
+    "bytes": 463,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/find_layer_escolas.py",
+    "bytes": 460,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/find_top_examples.py",
+    "bytes": 1616,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/form_structure.txt",
+    "bytes": 7514,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/generate_interior_figures.py",
+    "bytes": 8040,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/generate_interior_word_report.py",
+    "bytes": 32334,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/generate_r1_figures.py",
+    "bytes": 11101,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/generate_r1_word_reports.py",
+    "bytes": 32956,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/generate_report_figures.py",
+    "bytes": 7810,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/generate_word_report.py",
+    "bytes": 33688,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/inspect_all_multipolygons.py",
+    "bytes": 1019,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/inspect_css.py",
+    "bytes": 581,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/inspect_fortaleza_7.py",
+    "bytes": 982,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/inspect_gpkg_api.py",
+    "bytes": 318,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/inspect_gpkg_data.py",
+    "bytes": 2492,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/inspect_groups_props.py",
+    "bytes": 735,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/inspect_interior.py",
+    "bytes": 1282,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/inspect_interior_deep.py",
+    "bytes": 3531,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/inspect_interior_qids.py",
+    "bytes": 1083,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/inspect_layer_escolas.py",
+    "bytes": 379,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/inspect_map_code.py",
+    "bytes": 785,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/inspect_map_filters.py",
+    "bytes": 392,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/inspect_occurrences.py",
+    "bytes": 1060,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/inspect_panes.py",
+    "bytes": 1106,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/inspect_quadrantes.py",
+    "bytes": 1208,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/inspect_sample_gaps.py",
+    "bytes": 857,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/inspect_school_render.py",
+    "bytes": 803,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/inspect_sec_temporal.py",
+    "bytes": 323,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/inspect_sec_territorio.py",
+    "bytes": 325,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/inspect_sidebar.py",
+    "bytes": 626,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/inspect_structure.py",
+    "bytes": 1221,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/inspect_study_and_copac.py",
+    "bytes": 1950,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/inspect_study_scripts.py",
+    "bytes": 880,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/inspect_tabs_fn.py",
+    "bytes": 620,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/list_all_multis.py",
+    "bytes": 1256,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/mapa_mental_text.txt",
+    "bytes": 10150,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/match_copac_schools.py",
+    "bytes": 4025,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/measure_gaps.py",
+    "bytes": 1019,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/plot_street_closure.py",
+    "bytes": 3028,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/print_abrir_aba.py",
+    "bytes": 306,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/print_full_initmap.py",
+    "bytes": 446,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/print_school_plotting.py",
+    "bytes": 268,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/print_study_head.py",
+    "bytes": 305,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/process_r1_unification.py",
+    "bytes": 8244,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/quadrantes_interior_individualizados_r1.geojson.bak",
+    "bytes": 3229098,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/quadrantes_seguro_fortaleza_rmf_individualizado_r1.geojson.bak",
+    "bytes": 4844166,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/reconcile_schools.py",
+    "bytes": 5330,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/reproject_ciops_nucleos.py",
+    "bytes": 1853,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/run_build_clean.py",
+    "bytes": 485,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/run_capture.py",
+    "bytes": 520,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/run_deep.py",
+    "bytes": 302,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/run_gen_figs.py",
+    "bytes": 343,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/sbs_chrome_active.png",
+    "bytes": 914978,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/screenshot_geoservico_drawer.py",
+    "bytes": 4318,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/search_gpkg.py",
+    "bytes": 599,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/set_layer_name.py",
+    "bytes": 439,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/stats_by_risp.py",
+    "bytes": 1151,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/stats_compare_by_risp.py",
+    "bytes": 2261,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/stats_compare_by_risp_interior.py",
+    "bytes": 2636,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/test_add.docx",
+    "bytes": 397335,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/test_attr_matcher.py",
+    "bytes": 4412,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/test_browser_features.py",
+    "bytes": 6323,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/test_browser_standalone.py",
+    "bytes": 8116,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/test_click_panel.py",
+    "bytes": 2565,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/test_closing_thresholds.py",
+    "bytes": 1701,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/test_dissolve_groups.py",
+    "bytes": 2144,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/test_docx_qgis.py",
+    "bytes": 194,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/test_external_layers.py",
+    "bytes": 4112,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/test_fixed_pgmar.docx",
+    "bytes": 397282,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/test_fresh_height.py",
+    "bytes": 3004,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/test_full_dissolve.py",
+    "bytes": 6302,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/test_fuzzy_match.py",
+    "bytes": 3709,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/test_gpkg_browser.html",
+    "bytes": 678,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/test_gpkg_cols.py",
+    "bytes": 1035,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/test_gpkg_exports.py",
+    "bytes": 356,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/test_gpkg_keys.html",
+    "bytes": 582,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/test_gpkg_read.html",
+    "bytes": 974,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/test_gpkg_read2.html",
+    "bytes": 1053,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/test_gpkg_read3.html",
+    "bytes": 1770,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/test_interior_geoms.py",
+    "bytes": 704,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/test_interior_props_consistency.py",
+    "bytes": 1900,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/test_interoperability.py",
+    "bytes": 6332,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/test_localhost_final.py",
+    "bytes": 7798,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/test_map_tiles.py",
+    "bytes": 4248,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/test_mst_bridge.py",
+    "bytes": 3851,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/test_osm_add.py",
+    "bytes": 3833,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/test_out.gpkg",
+    "bytes": 98304,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/test_overlap_after_closing.py",
+    "bytes": 1790,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/test_pic.docx",
+    "bytes": 569307,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/test_pipeline_interior.py",
+    "bytes": 3414,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/test_point_popup.py",
+    "bytes": 2393,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/test_pyqgis.py",
+    "bytes": 274,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/test_qgs_layer.py",
+    "bytes": 340,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/test_quadrantes_overlaps.py",
+    "bytes": 977,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/test_rebuilt.docx",
+    "bytes": 391932,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/test_safe_closing.py",
+    "bytes": 2474,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/test_save.docx",
+    "bytes": 397318,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/test_shrink.py",
+    "bytes": 3016,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/test_street_closure_pipeline.py",
+    "bytes": 3446,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/test_street_gap_closing.py",
+    "bytes": 2071,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/test_toggle_filtro.py",
+    "bytes": 4785,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/test_ui_toggle.py",
+    "bytes": 3305,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/test_unification.py",
+    "bytes": 4294,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/validate_user_adjustments.py",
+    "bytes": 6221,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/verify_all_adjustments.py",
+    "bytes": 9272,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/verify_area_dissolve.py",
+    "bytes": 1033,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/verify_comparator_fix.py",
+    "bytes": 2536,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/verify_geoservico.py",
+    "bytes": 10544,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/verify_html_adjustments.py",
+    "bytes": 3530,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/verify_raster_feature.py",
+    "bytes": 3749,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/verify_standalone.py",
+    "bytes": 2314,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "scratch/verify_study_copac_full.py",
+    "bytes": 6765,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "Supesp_Poligono_AIS_2026.geojson",
+    "bytes": 4654149,
+    "destino": "incluído"
+  },
+  {
+    "arquivo": "Supesp_Poligono_BBM_2026.geojson",
+    "bytes": 2492768,
+    "destino": "incluído"
+  },
+  {
+    "arquivo": "Supesp_Poligono_BPM_2026.geojson",
+    "bytes": 4659012,
+    "destino": "incluído"
+  },
+  {
+    "arquivo": "Supesp_Poligono_CIA_BBM_2026.geojson",
+    "bytes": 5397531,
+    "destino": "incluído"
+  },
+  {
+    "arquivo": "Supesp_Poligono_CIA_BPM_2026_2.geojson",
+    "bytes": 8015968,
+    "destino": "incluído"
+  },
+  {
+    "arquivo": "Supesp_Poligono_CRCBM_2026.geojson",
+    "bytes": 1005164,
+    "destino": "incluído"
+  },
+  {
+    "arquivo": "Supesp_Poligono_CRPM_2026.geojson",
+    "bytes": 2940872,
+    "destino": "incluído"
+  },
+  {
+    "arquivo": "Supesp_Poligono_Células_CIOPS_2026.geojson",
+    "bytes": 2694034,
+    "destino": "incluído"
+  },
+  {
+    "arquivo": "Supesp_Poligono_DEL_SECCIONAL_PCCE_2026.geojson",
+    "bytes": 4122043,
+    "destino": "incluído"
+  },
+  {
+    "arquivo": "Supesp_Poligono_DELEGACIAS_UNID_ATENDIMENTO_PCCE_2026.geojson",
+    "bytes": 9936785,
+    "destino": "incluído"
+  },
+  {
+    "arquivo": "Supesp_Poligono_DEP_REG_PCCE_2026.geojson",
+    "bytes": 1951520,
+    "destino": "incluído"
+  },
+  {
+    "arquivo": "Supesp_Poligono_Núcleos_CIOPS_2026.geojson",
+    "bytes": 3930844,
+    "destino": "incluído"
+  },
+  {
+    "arquivo": "Supesp_Poligono_Núcleos_CIOPS_2026_utm24s_backup.geojson",
+    "bytes": 3474188,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "Supesp_Poligono_PEFOCE_2026.geojson",
+    "bytes": 4172373,
+    "destino": "incluído"
+  },
+  {
+    "arquivo": "Supesp_Poligono_RISP_2026.geojson",
+    "bytes": 2940667,
+    "destino": "incluído"
+  },
+  {
+    "arquivo": "Supesp_Pontos_BBM_2026.geojson",
+    "bytes": 1640,
+    "destino": "incluído"
+  },
+  {
+    "arquivo": "Supesp_Pontos_BPM_2026.geojson",
+    "bytes": 10322,
+    "destino": "incluído"
+  },
+  {
+    "arquivo": "Supesp_Pontos_CIA_BBM_2026.geojson",
+    "bytes": 10011,
+    "destino": "incluído"
+  },
+  {
+    "arquivo": "Supesp_Pontos_CIA_BPM_2026.geojson",
+    "bytes": 25561,
+    "destino": "incluído"
+  },
+  {
+    "arquivo": "Supesp_Pontos_DEL_SECCIONAL_PCCE_2026.geojson",
+    "bytes": 6741,
+    "destino": "incluído"
+  },
+  {
+    "arquivo": "Supesp_Pontos_DELEGACIAS_UNID_ATENDIMENTO_PCCE_2026.geojson",
+    "bytes": 61348,
+    "destino": "incluído"
+  },
+  {
+    "arquivo": "Supesp_Pontos_Núcleo_PEFOCE_2026.geojson",
+    "bytes": 3768,
+    "destino": "incluído"
+  },
+  {
+    "arquivo": "~$latorio_Evidencias_Visuais_Individualizacao_Quadrantes.docx",
+    "bytes": 162,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  },
+  {
+    "arquivo": "~$latorio_Evidencias_Visuais_Individualizacao_Quadrantes_Interior.doc",
+    "bytes": 162,
+    "destino": "excluído: auxiliar, experimento ou recurso sem referência ativa"
+  }
+]

@@ -1,0 +1,13 @@
+# Histórico de alterações
+
+## 0.1.0 — 2026-11-19
+
+- Organização inicial do código recebido em `dados_webgis.rar`, em repositório próprio.
+- Separação de estilos, inicialização, catálogo, fonte de dados e módulos funcionais, preservando interfaces e apresentação.
+- Preservação das 21 camadas padrão, bibliotecas utilizadas e funcionalidades OGC/raster existentes.
+- Remoção da primeira definição de `UIController.formatarLabel`, que era sobrescrita pela segunda na classe original. A última definição foi preservada.
+- Exclusão do plugin side-by-side não carregado, imagens sem referências, relatórios, experimentos, arquivos temporários e configurações privadas do pacote distribuído.
+- Retirada das duas credenciais padrão e do fallback literal Planet antes do primeiro commit. O fornecimento de credenciais permanece na interface existente.
+- Reconciliação da fonte `ciops_nucleos` com os dados embutidos efetivamente usados pelo original; demais fontes preservadas. Ver detalhes em `docs/dados.md`.
+- Inclusão de geração/verificação de dados, testes de regressão e documentação técnica preparatória para a política de software.
+- Integração ao histórico de `nicolsam/ide-supesp`, substituindo a stack antiga por solicitação do responsável; commits anteriores preservados.

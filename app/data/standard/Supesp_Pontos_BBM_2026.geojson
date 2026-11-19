@@ -1,0 +1,13 @@
+{
+"type": "FeatureCollection",
+"name": "BBM ou CIA_BBM",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "fid": 6, "nm_unid": "6º BBM", "lim_risp": "RISP SUDESTE", "endereco": "Estrada do Aeroporto, s/n – Boto – Quixadá" }, "geometry": { "type": "Point", "coordinates": [ -38.98988889, -4.98024722 ] } },
+{ "type": "Feature", "properties": { "fid": 1, "nm_unid": "1º BBM", "lim_risp": "RISP CAPITAL OESTE", "endereco": "Avenida Borges de Melo, 730 – Aeroporto – Fortaleza" }, "geometry": { "type": "Point", "coordinates": [ -38.52620833, -3.76038889 ] } },
+{ "type": "Feature", "properties": { "fid": 2, "nm_unid": "2º BBM", "lim_risp": "RISP RMF LESTE", "endereco": "Av. III, s/n – Jereissati I - Maracanaú" }, "geometry": { "type": "Point", "coordinates": [ -38.61683611, -3.87398611 ] } },
+{ "type": "Feature", "properties": { "fid": 3, "nm_unid": "3º BBM", "lim_risp": "RISP NORTE", "endereco": "Rua Geraldo Rangel, 500 – Betânia – Sobral" }, "geometry": { "type": "Point", "coordinates": [ -40.34015833, -3.68104167 ] } },
+{ "type": "Feature", "properties": { "fid": 4, "nm_unid": "4º BBM", "lim_risp": "RISP SUL", "endereco": "Av. Carlos Roberto Costa, 1294 – Esplanada – Iguatu" }, "geometry": { "type": "Point", "coordinates": [ -39.30650556, -6.373875 ] } },
+{ "type": "Feature", "properties": { "fid": 5, "nm_unid": "5º BBM", "lim_risp": "RISP SUL", "endereco": "Rua Raimundo Homem, 137 – Santa Tereza – Juazeiro do Norte" }, "geometry": { "type": "Point", "coordinates": [ -39.32406111, -7.22098611 ] } }
+]
+}

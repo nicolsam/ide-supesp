@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>WebGIS IDE - SUPESP / DIESP</title>
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+
+    <!-- Tailwind CSS (via CDN para estilização dinâmica) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/config/tailwind-config.js"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="vendor/MarkerCluster.css" />
+    <link rel="stylesheet" href="vendor/MarkerCluster.Default.css" />
+
+    <link rel="stylesheet" href="styles/app.css">
+</head>
+<body class="relative w-screen h-screen overflow-hidden bg-brand-dark text-white selection:bg-brand-orange selection:text-white">
+
+    <!-- Botão Flutuante para Reabrir a Barra Lateral quando Recolhida -->
+    <button id="btn-open-sidebar" class="hidden absolute top-4 left-4 z-20 bg-[#0a3528]/95 hover:bg-brand-orange text-white px-4 py-2.5 rounded-xl shadow-2xl border border-brand-border backdrop-blur-md flex items-center gap-2 font-bold text-xs transition-all duration-200 hover:scale-105 cursor-pointer no-print" title="Expandir Painel IDE">
+        <svg class="w-4 h-4 text-brand-orange group-hover:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"></path></svg>
+        <span>Painel IDE</span>
+        <span class="w-2 h-2 rounded-full bg-brand-orange animate-ping"></span>
+    </button>
+
+    <!-- Elemento Cartográfico: Buscador de Endereços e Coordenadas (Topo Central) -->
+    <div id="search-widget" class="absolute top-4 left-1/2 -translate-x-1/2 z-20 w-[380px] max-w-[85vw] no-print">
+        <div class="glass-panel rounded-xl shadow-2xl p-1.5 flex items-center gap-2 border border-brand-border">
+            <svg class="w-4 h-4 text-brand-orange ml-2 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+            <input id="input-busca-mapa" type="text" placeholder="Buscar endereço, cidade ou coordenadas (ex: -3.73, -38.52)..." class="w-full bg-transparent text-xs text-white placeholder-emerald-400/60 focus:outline-none py-1">
+            <button id="btn-limpar-busca" class="hidden text-emerald-400 hover:text-white p-1 text-xs shrink-0" title="Limpar busca">✕</button>
+            <button id="btn-buscar-mapa" class="bg-brand-orange hover:bg-orange-600 text-white px-3 py-1.5 rounded-lg text-xs font-bold transition shrink-0">Buscar</button>
+    </div>
+    </div>
+
+    <!-- Elemento Cartográfico: Símbolo do Norte Fixo (Rosa dos Ventos Cartográfica - Tamanho Triplicado) -->
+    <div id="north-arrow-widget" class="absolute top-[15px] right-[15px] z-[1000] pointer-events-none no-print">
+        <div class="w-[96px] h-[96px] rounded-xl bg-[#0a3528]/95 backdrop-blur-md border border-[#1b6b52] shadow-2xl flex flex-col items-center justify-center p-1.5" title="Norte Geográfico">
+            <svg viewBox="0 0 100 100" class="w-[82px] h-[82px]">
+                <!-- Letra N em Laranja com Contorno Branco -->
+                <text x="50" y="16" font-size="17" font-family="'Inter', sans-serif" font-weight="900" fill="#f97316" stroke="#ffffff" stroke-width="1.4" text-anchor="middle" paint-order="stroke fill">N</text>
+                <!-- Ponta Norte: Laranja com borda branca destacada -->
+                <polygon points="50,20 65,56 50,48" fill="#f97316" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"/>
+                <polygon points="50,20 35,56 50,48" fill="#ea580c" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"/>
+                <!-- Ponta Sul: Escura com borda branca -->
+                <polygon points="50,88 65,56 50,48" fill="#334155" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
+                <polygon points="50,88 35,56 50,48" fill="#1e293b" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
+                <!-- Agulhas Leste e Oeste -->
+                <polygon points="86,52 56,42 50,52" fill="#475569" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/>
+                <polygon points="86,52 56,62 50,52" fill="#334155" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/>
+                <polygon points="14,52 44,42 50,52" fill="#475569" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/>
+                <polygon points="14,52 44,62 50,52" fill="#334155" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/>
+                <circle cx="50" cy="50" r="4" fill="#ffffff" stroke="#f97316" stroke-width="1.5"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Painel Lateral Flutuante Dinâmico (UI) -->
+    <aside id="sidebar-panel" class="w-[420px] max-w-[92vw] glass-panel flex flex-col shadow-2xl z-20 absolute top-3 left-3 bottom-3 rounded-2xl overflow-hidden no-print">
+
+        <!-- Header Fixo (flex-shrink-0) -->
+        <div class="p-3.5 border-b border-brand-border bg-gradient-to-r from-brand-green to-brand-dark/95 flex flex-col gap-1 flex-shrink-0">
+            <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 flex-1 min-w-0">
+                    <img src="assets/images/Corporate_icon_IDE_SUPESP.png" alt="Logomarca IDE-SUPESP" class="h-20 w-auto object-contain shrink-0 drop-shadow-xl">
+                    <div class="min-w-0 flex-1">
+                        <h1 class="text-2xl font-black tracking-wider uppercase select-none leading-none" style="color: #f97316; text-shadow: 0 2px 5px rgba(0,0,0,0.85);">
+                            IDE-SUPESP
+                        </h1>
+                        <p class="text-[9.5px] text-emerald-300 uppercase tracking-wider font-semibold leading-snug mt-1 break-words">
+                            Infraestrutura de Dados Espaciais da Superintendência de Pesquisa e Estratégia de Segurança Pública
+                            <span class="inline-block bg-brand-orange/20 text-brand-orange border border-brand-orange/40 text-[8.5px] px-1.5 py-0.2 rounded font-mono font-bold ml-1">v2026.09.23</span>
+                        </p>
+                    </div>
+                </div>
+                <!-- Botão de Recolher Painel Lateral -->
+                <button id="btn-toggle-sidebar" class="p-2 rounded-lg bg-emerald-950/80 hover:bg-brand-orange text-emerald-300 hover:text-white border border-brand-border transition-all shadow cursor-pointer flex items-center justify-center shrink-0" title="Recolher Painel Lateral">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Corpo com Rolagem Independente (flex-1 overflow-y-auto) -->
+        <div class="flex-1 overflow-y-auto flex flex-col p-4 space-y-4">
+
+            <!-- 1. Catálogo de Camadas -->
+            <div id="bloco-catalogo" class="space-y-2.5 flex flex-col shrink-0">
+                <div class="flex justify-between items-center px-1">
+                    <h3 class="text-xs font-bold text-emerald-400 uppercase tracking-widest flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"></path></svg>
+                        Catálogo de Camadas
+                    </h3>
+                </div>
+
+                <div id="catalogo-container" class="space-y-2.5 pr-1">
+                    <!-- 1. Dados Vetoriais -->
+                    <div class="bg-brand-dark/60 rounded-xl border border-brand-border overflow-hidden shadow-sm">
+                        <button onclick="app.uiController.toggleGrupo('grupo-dados-vetoriais', this)" class="w-full flex justify-between items-center px-3.5 py-2.5 bg-brand-light/20 text-xs font-bold text-white uppercase tracking-wider hover:bg-brand-light/40 transition-colors cursor-pointer group">
+                            <div class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-brand-orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+                                <span class="group-hover:text-white transition-colors">1. Dados Vetoriais</span>
+                                <span class="text-[9px] bg-emerald-500/20 text-emerald-300 font-bold px-1.5 py-0.2 rounded-full border border-emerald-500/30 lowercase">vetor</span>
+                            </div>
+                            <svg class="toggle-icon w-4 h-4 text-emerald-400 group-hover:text-white transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div id="grupo-dados-vetoriais" class="space-y-2 p-2.5 transition-all duration-300 overflow-hidden" style="max-height: 2500px;">
+                            <!-- Unidades Operacionais (Pontos) -->
+                            <div class="bg-brand-dark/80 rounded-lg border border-brand-border/70 overflow-hidden">
+                                <button onclick="app.uiController.toggleGrupo('grupo-pontos', this)" class="w-full flex justify-between items-center px-3 py-2 bg-emerald-950/40 text-[11px] font-bold text-white uppercase tracking-wider hover:bg-emerald-900/40 transition-colors cursor-pointer">
+                                    <div class="flex items-center gap-2">
+                                        <svg class="w-3.5 h-3.5 text-brand-orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                        <span>Unidades Operacionais</span>
+                                        <span class="text-[8.5px] bg-brand-orange/20 text-brand-orange font-bold px-1.5 py-0.2 rounded-full border border-brand-orange/30 lowercase">pontos</span>
+                                    </div>
+                                    <svg class="toggle-icon w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                                </button>
+                                <div id="grupo-pontos" class="space-y-1 p-2 transition-all duration-300 overflow-hidden" style="max-height: 600px;"></div>
+                            </div>
+
+                            <!-- Polígonos Territoriais (Áreas) -->
+                            <div class="bg-brand-dark/80 rounded-lg border border-brand-border/70 overflow-hidden">
+                                <button onclick="app.uiController.toggleGrupo('grupo-poligonos', this)" class="w-full flex justify-between items-center px-3 py-2 bg-emerald-950/40 text-[11px] font-bold text-white uppercase tracking-wider hover:bg-emerald-900/40 transition-colors cursor-pointer">
+                                    <div class="flex items-center gap-2">
+                                        <svg class="w-3.5 h-3.5 text-brand-orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+                                        <span>Polígonos Territoriais</span>
+                                        <span class="text-[8.5px] bg-brand-orange/20 text-brand-orange font-bold px-1.5 py-0.2 rounded-full border border-brand-orange/30 lowercase">áreas</span>
+                                    </div>
+                                    <svg class="toggle-icon w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                                </button>
+                                <div id="grupo-poligonos" class="space-y-1 p-2 transition-all duration-300 overflow-hidden" style="max-height: 1200px;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. IMAGEM RASTER (Drone / Satélite) -->
+                    <div class="bg-brand-dark/60 rounded-xl border border-brand-border overflow-hidden shadow-sm">
+                        <button onclick="app.uiController.toggleGrupo('grupo-raster', this)" class="w-full flex justify-between items-center px-3.5 py-2.5 bg-brand-light/20 text-xs font-bold text-white uppercase tracking-wider hover:bg-brand-light/40 transition-colors cursor-pointer group">
+                            <div class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-brand-orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="9"/>
+                                    <path d="M3.6 9h16.8M3.6 15h16.8"/>
+                                    <path d="M11.5 3a17 17 0 0 0 0 18M12.5 3a17 17 0 0 1 0 18"/>
+                                </svg>
+                                <span class="group-hover:text-white transition-colors">2. IMAGEM RASTER (Drone / Satélite)</span>
+                                <span class="text-[9px] bg-brand-orange/20 text-brand-orange font-bold px-1.5 py-0.2 rounded-full border border-brand-orange/30 lowercase">raster / drone</span>
+                            </div>
+                            <svg class="toggle-icon w-4 h-4 text-emerald-400 group-hover:text-white transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div id="grupo-raster" class="space-y-3 p-3 transition-all duration-300 overflow-hidden" style="max-height: 1500px;">
+                            <!-- 1. Funções para Subir Imagem Raster Georreferenciada (GeoTIFF e JPG oriundo de Drones) -->
+                            <div class="space-y-2">
+                                <div class="text-[10px] text-emerald-300 font-bold uppercase tracking-wider flex items-center gap-1.5">
+                                    <svg class="w-3.5 h-3.5 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                    </svg>
+                                    <span>Upload de Imagens de Drone</span>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-2">
+                                    <!-- Botão Subir Extensão GeoTIFF -->
+                                    <button type="button" onclick="app.uiController.abrirModalRasterExterno('geotiff')" class="bg-[#08281e] hover:bg-emerald-900/60 border border-emerald-700/60 hover:border-brand-orange text-white p-2.5 rounded-xl text-left transition-all shadow group cursor-pointer flex flex-col justify-between" title="Subir ortomosaico GeoTIFF (.tif, .geotiff) com georreferenciamento automático de drones">
+                                        <div class="flex items-center justify-between w-full mb-1">
+                                            <span class="text-[8.5px] bg-brand-orange/20 text-brand-orange font-black px-1.5 py-0.5 rounded border border-brand-orange/30 uppercase">GeoTIFF</span>
+                                            <svg class="w-3.5 h-3.5 text-brand-orange group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                                            </svg>
+                                        </div>
+                                        <div class="text-[11px] font-bold text-emerald-200 group-hover:text-white leading-tight">Subir GeoTIFF</div>
+                                        <span class="text-[9px] text-emerald-400/80 mt-0.5">Ortomosaicos (.tif)</span>
+                                    </button>
+
+                                    <!-- Botão Subir Extensão JPG Drone -->
+                                    <button type="button" onclick="app.uiController.abrirModalRasterExterno('jpg')" class="bg-[#08281e] hover:bg-emerald-900/60 border border-emerald-700/60 hover:border-brand-orange text-white p-2.5 rounded-xl text-left transition-all shadow group cursor-pointer flex flex-col justify-between" title="Subir foto aérea JPG (.jpg, .jpeg) oriunda de drone com arquivo World File (.jgw, .wld, .tfw) ou coordenadas">
+                                        <div class="flex items-center justify-between w-full mb-1">
+                                            <span class="text-[8.5px] bg-cyan-500/20 text-cyan-400 font-black px-1.5 py-0.5 rounded border border-cyan-500/30 uppercase">JPG Drone</span>
+                                            <svg class="w-3.5 h-3.5 text-cyan-400 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                                            </svg>
+                                        </div>
+                                        <div class="text-[11px] font-bold text-emerald-200 group-hover:text-white leading-tight">Subir JPG Drone</div>
+                                        <span class="text-[9px] text-emerald-400/80 mt-0.5">Fotos + World File (.jpg)</span>
+                                    </button>
+                                </div>
+
+                                <!-- Lista Dinâmica de Imagens Raster Conectadas -->
+                                <div id="container-raster-externos" class="space-y-1.5">
+                                    <!-- Renderizado dinamicamente via uiController.atualizarListaRasterExternosUI() -->
+                                </div>
+                            </div>
+
+                            <!-- 2. Mosaico Planet (Brasil M.A.I.S.) - Ao final do grupo -->
+                            <div class="pt-3 border-t border-brand-border/80 space-y-2.5">
+                                <div class="text-[10px] text-emerald-300 font-bold uppercase tracking-wider flex items-center gap-1.5">
+                                    <svg class="w-3.5 h-3.5 text-brand-orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="9"/>
+                                        <path d="M3.6 9h16.8M3.6 15h16.8"/>
+                                    </svg>
+                                    <span>Mosaico Planet (Brasil M.A.I.S.)</span>
+                                </div>
+
+                                <!-- Linha do Switch Principal do Mosaico Planet -->
+                                <div class="flex items-center justify-between bg-[#08281e] p-2.5 rounded-lg border border-brand-border">
+                                    <div class="flex items-center gap-2">
+                                        <input type="checkbox" id="check-raster-planet" onchange="app.uiController.toggleRasterPlanet(this.checked)" class="w-4 h-4 accent-brand-orange cursor-pointer rounded">
+                                        <div>
+                                            <label for="check-raster-planet" class="text-xs font-bold text-white cursor-pointer select-none">Mosaico Planet (Brasil M.A.I.S.)</label>
+                                            <span class="block text-[9.5px] text-emerald-400/80">Resolução 4.77m • Constelação PlanetScope</span>
+                                        </div>
+                                    </div>
+                                    <button type="button" onclick="app.uiController.abrirModalApiKeyPlanet()" class="text-emerald-400 hover:text-white p-1.5 rounded-lg hover:bg-emerald-900/50 transition cursor-pointer" title="Configurar / Atualizar Chave de Acesso WMTS">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
+                                    </button>
+                                </div>
+
+                                <!-- Seletor do Mês / Ano do Mosaico (Completo) -->
+                                <div class="space-y-1">
+                                    <label class="text-[10px] text-emerald-300 font-semibold block">Período / Mosaico Mensal:</label>
+                                    <select id="select-mosaico-planet" onchange="app.uiController.onMosaicoPlanetChange(this.value)" class="w-full bg-[#08281e] border border-brand-border rounded-lg p-2 text-xs text-white focus:border-brand-orange outline-none font-medium">
+                                        <option value="planet_medres_normalized_analytic_2026-08_mosaic" selected>Agosto / 2026 (Mais Recente)</option>
+                                        <option value="planet_medres_normalized_analytic_2026-07_mosaic">Julho / 2026</option>
+                                        <option value="planet_medres_normalized_analytic_2026-06_mosaic">Junho / 2026</option>
+                                        <option value="planet_medres_normalized_analytic_2026-05_mosaic">Maio / 2026</option>
+                                        <option value="planet_medres_normalized_analytic_2026-04_mosaic">Abril / 2026</option>
+                                        <option value="planet_medres_normalized_analytic_2026-03_mosaic">Março / 2026</option>
+                                        <option value="planet_medres_normalized_analytic_2026-02_mosaic">Fevereiro / 2026</option>
+                                        <option value="planet_medres_normalized_analytic_2026-01_mosaic">Janeiro / 2026</option>
+                                        <option value="planet_medres_normalized_analytic_2025-12_mosaic">Dezembro / 2025</option>
+                                        <option value="planet_medres_normalized_analytic_2025-11_mosaic">Novembro / 2025</option>
+                                        <option value="planet_medres_normalized_analytic_2025-10_mosaic">Outubro / 2025</option>
+                                        <option value="planet_medres_normalized_analytic_2025-09_mosaic">Setembro / 2025</option>
+                                        <option value="planet_medres_normalized_analytic_2025-08_mosaic">Agosto / 2025</option>
+                                        <option value="planet_medres_normalized_analytic_2025-07_mosaic">Julho / 2025</option>
+                                        <option value="planet_medres_normalized_analytic_2025-06_mosaic">Junho / 2025</option>
+                                        <option value="planet_medres_normalized_analytic_2025-05_mosaic">Maio / 2025</option>
+                                        <option value="planet_medres_normalized_analytic_2025-04_mosaic">Abril / 2025</option>
+                                        <option value="planet_medres_normalized_analytic_2025-03_mosaic">Março / 2025</option>
+                                        <option value="planet_medres_normalized_analytic_2025-02_mosaic">Fevereiro / 2025</option>
+                                        <option value="planet_medres_normalized_analytic_2025-01_mosaic">Janeiro / 2025</option>
+                                        <option value="planet_medres_normalized_analytic_2024-12_mosaic">Dezembro / 2024</option>
+                                        <option value="planet_medres_normalized_analytic_2024-11_mosaic">Novembro / 2024</option>
+                                        <option value="planet_medres_normalized_analytic_2024-10_mosaic">Outubro / 2024</option>
+                                        <option value="planet_medres_normalized_analytic_2024-09_mosaic">Setembro / 2024</option>
+                                        <option value="planet_medres_normalized_analytic_2024-08_mosaic">Agosto / 2024</option>
+                                        <option value="planet_medres_normalized_analytic_2024-07_mosaic">Julho / 2024</option>
+                                        <option value="planet_medres_normalized_analytic_2024-06_mosaic">Junho / 2024</option>
+                                        <option value="planet_medres_normalized_analytic_2024-05_mosaic">Maio / 2024</option>
+                                        <option value="planet_medres_normalized_analytic_2024-04_mosaic">Abril / 2024</option>
+                                        <option value="planet_medres_normalized_analytic_2024-03_mosaic">Março / 2024</option>
+                                        <option value="planet_medres_normalized_analytic_2024-02_mosaic">Fevereiro / 2024</option>
+                                        <option value="planet_medres_normalized_analytic_2024-01_mosaic">Janeiro / 2024</option>
+                                    </select>
+                                </div>
+
+                                <!-- Controle de Opacidade -->
+                                <div class="space-y-1 bg-[#08281e] p-2 rounded-lg border border-brand-border">
+                                    <div class="flex justify-between items-center text-[10px] text-emerald-300 font-semibold">
+                                        <span>Grau de Opacidade:</span>
+                                        <span id="label-opacidade-planet" class="font-mono text-white font-bold">100%</span>
+                                    </div>
+                                    <input type="range" id="slider-opacidade-planet" min="0" max="100" value="100" step="5" class="w-full accent-brand-orange cursor-pointer" oninput="app.uiController.onOpacidadePlanetChange(this.value)">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Adicionar Camada Externa (Interoperabilidade OGC) -->
+                    <div class="bg-brand-dark/60 rounded-xl border border-brand-border overflow-hidden shadow-sm">
+                        <button onclick="app.uiController.toggleGrupo('grupo-externas-sidebar', this)" class="w-full flex justify-between items-center px-3.5 py-2.5 bg-brand-light/20 text-xs font-bold text-white uppercase tracking-wider hover:bg-brand-light/40 transition-colors cursor-pointer group">
+                            <div class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+                                </svg>
+                                <span class="group-hover:text-white transition-colors">3. Camada Externa (Interoperabilidade OGC)</span>
+                                <span class="text-[9px] bg-cyan-500/20 text-cyan-300 font-bold px-1.5 py-0.2 rounded-full border border-cyan-500/30 lowercase">ogc / vetores</span>
+                            </div>
+                            <svg class="toggle-icon w-4 h-4 text-cyan-400 group-hover:text-white transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div id="grupo-externas-sidebar" class="space-y-3 p-3 transition-all duration-300 overflow-hidden" style="max-height: 1500px;">
+                            <!-- 1. Upload de Arquivos Locais (GPKG, SHP, GeoJSON, KML) -->
+                            <div class="bg-[#08281e] p-2.5 rounded-xl border border-brand-border space-y-2">
+                                <div class="text-[10px] text-brand-orange font-bold uppercase tracking-wider flex items-center gap-1.5">
+                                    <svg class="w-3.5 h-3.5 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                                    </svg>
+                                    <span>1. Upload de Arquivo (GPKG, SHP, GeoJSON, KML)</span>
+                                </div>
+                                <p class="text-[9.5px] text-emerald-300/80 leading-tight">Formatos suportados: GeoPackage (.gpkg), Shapefile (.zip com .shp/.shx/.dbf), GeoJSON (.geojson, .json) e KML (.kml).</p>
+                                <input type="file" id="sidebar-file-upload" accept=".gpkg,.zip,.geojson,.json,.kml" class="block w-full text-[11px] text-emerald-200 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-semibold file:bg-brand-light file:text-white hover:file:bg-brand-orange transition cursor-pointer">
+                                <button type="button" onclick="app.uiController.processarUploadSidebar()" class="w-full bg-brand-orange hover:bg-orange-600 text-white py-1.5 px-3 rounded-lg text-xs font-bold transition shadow flex items-center justify-center gap-1.5 cursor-pointer">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                                    <span>Carregar Arquivo no Mapa</span>
+                                </button>
+                            </div>
+
+                            <!-- 2. Conectar Serviço WFS (Vetor OGC - GetFeature) -->
+                            <div class="bg-[#08281e] p-2.5 rounded-xl border border-cyan-800/50 space-y-2">
+                                <div class="text-[10px] text-cyan-400 font-bold uppercase tracking-wider flex items-center justify-between">
+                                    <div class="flex items-center gap-1.5">
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                                        <span>2. Conectar Serviço WFS (Vetor OGC)</span>
+                                    </div>
+                                    <span class="text-[9px] text-cyan-300/70 font-normal">GeoJSON / WMS Fallback</span>
+                                </div>
+                                <div class="flex gap-1.5">
+                                    <input type="text" id="sidebar-wfs-url" placeholder="URL Base WFS (ex: https://servidor/geoserver/wfs)" class="flex-1 bg-emerald-950/60 border border-cyan-800/60 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-emerald-400/50 focus:border-cyan-400 outline-none">
+                                    <button type="button" onclick="app.uiController.consultarGetCapabilitiesSidebar('wfs')" class="bg-cyan-900/60 hover:bg-cyan-800 text-cyan-200 border border-cyan-700/60 px-2.5 py-1.5 rounded-lg text-[10px] font-bold transition whitespace-nowrap cursor-pointer" title="Consultar GetCapabilities para listar camadas">
+                                        Descobrir
+                                    </button>
+                                </div>
+                                <div id="status-wfs-descobrir" class="hidden text-[10px] p-1.5 rounded bg-cyan-950/80 border border-cyan-800/60"></div>
+                                <div id="container-wfs-layers-select" class="hidden">
+                                    <select id="sidebar-wfs-select-layer" onchange="app.uiController.onSelecionarCamadaDescoberta('wfs', this)" class="w-full bg-[#0a3528] border border-cyan-600 text-cyan-100 rounded-lg px-2 py-1 text-xs outline-none cursor-pointer"></select>
+                                </div>
+                                <input type="text" id="sidebar-wfs-nome" placeholder="Nome de Exibição da Camada" class="w-full bg-emerald-950/60 border border-cyan-800/60 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-emerald-400/50 focus:border-cyan-400 outline-none">
+                                <input type="text" id="sidebar-wfs-layer" placeholder="TypeName (ex: supesp:camada)" class="w-full bg-emerald-950/60 border border-cyan-800/60 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-emerald-400/50 focus:border-cyan-400 outline-none">
+                                <button type="button" id="btn-sidebar-conectar-wfs" onclick="app.uiController.processarWFSSidebar()" class="w-full bg-cyan-700 hover:bg-cyan-600 text-white py-1.5 px-3 rounded-lg text-xs font-bold transition shadow flex items-center justify-center gap-1.5 cursor-pointer">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                                    <span>Conectar e Carregar WFS</span>
+                                </button>
+                            </div>
+
+                            <!-- 3. Conectar Serviço WMS (Raster/Tiles OGC) -->
+                            <div class="bg-[#08281e] p-2.5 rounded-xl border border-brand-border space-y-2">
+                                <div class="text-[10px] text-emerald-400 font-bold uppercase tracking-wider flex items-center justify-between">
+                                    <div class="flex items-center gap-1.5">
+                                        <svg class="w-3.5 h-3.5 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+                                        <span>3. Conectar Serviço WMS (Raster/Tiles OGC)</span>
+                                    </div>
+                                    <span class="text-[9px] text-emerald-300/70 font-normal">Acesso Livre</span>
+                                </div>
+                                <div class="flex gap-1.5">
+                                    <input type="text" id="sidebar-wms-url" placeholder="URL WMS (ex: https://servidor/geoserver/wms)" class="flex-1 bg-emerald-950/60 border border-brand-border rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-emerald-400/50 focus:border-brand-orange outline-none">
+                                    <button type="button" onclick="app.uiController.consultarGetCapabilitiesSidebar('wms')" class="bg-emerald-900/60 hover:bg-emerald-800 text-emerald-200 border border-emerald-700/60 px-2.5 py-1.5 rounded-lg text-[10px] font-bold transition whitespace-nowrap cursor-pointer" title="Consultar GetCapabilities para listar camadas">
+                                        Descobrir
+                                    </button>
+                                </div>
+                                <div id="status-wms-descobrir" class="hidden text-[10px] p-1.5 rounded bg-emerald-950/80 border border-emerald-800/60"></div>
+                                <div id="container-wms-layers-select" class="hidden">
+                                    <select id="sidebar-wms-select-layer" onchange="app.uiController.onSelecionarCamadaDescoberta('wms', this)" class="w-full bg-[#0a3528] border border-emerald-600 text-emerald-100 rounded-lg px-2 py-1 text-xs outline-none cursor-pointer"></select>
+                                </div>
+                                <input type="text" id="sidebar-wms-nome" placeholder="Nome de Exibição da Camada" class="w-full bg-emerald-950/60 border border-brand-border rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-emerald-400/50 focus:border-brand-orange outline-none">
+                                <input type="text" id="sidebar-wms-layer" placeholder="Workspace:Layer (ex: supesp:manchas)" class="w-full bg-emerald-950/60 border border-brand-border rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-emerald-400/50 focus:border-brand-orange outline-none">
+                                <button type="button" onclick="app.uiController.processarWMSSidebar()" class="w-full bg-emerald-700 hover:bg-emerald-600 text-white py-1.5 px-3 rounded-lg text-xs font-bold transition shadow flex items-center justify-center gap-1.5 cursor-pointer">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                                    <span>Adicionar Camada WMS</span>
+                                </button>
+                            </div>
+
+                            <!-- Lista de Camadas Externas Adicionadas -->
+                            <div id="lista-camadas-externas" class="space-y-1.5 pt-1">
+                                <!-- Camadas externas carregadas via upload/WFS/WMS entram aqui -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Ferramenta de Filtragem Territorial & Atributos -->
+            <div id="bloco-filtro" class="bg-brand-dark/80 rounded-xl border border-brand-border shadow-inner flex flex-col overflow-hidden shrink-0">
+                <button type="button" onclick="app.uiController.toggleGrupo('grupo-filtro-conteudo', this)" class="w-full px-4 py-2.5 border-b border-brand-border flex justify-between items-center bg-brand-light/20 hover:bg-brand-light/40 transition-colors cursor-pointer text-left group">
+                    <div class="flex items-center gap-2">
+                        <svg class="w-4 h-4 text-emerald-400 group-hover:text-brand-orange transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path></svg>
+                        <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest group-hover:text-white transition-colors">4. Filtro Territorial & Atributos</span>
+                        <span id="filtro-badge" class="hidden text-[9px] bg-brand-orange text-white font-bold px-2 py-0.5 rounded-full animate-pulse shadow-sm">Ativo</span>
+                    </div>
+                    <svg class="toggle-icon w-4 h-4 text-emerald-400 group-hover:text-white transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+
+                <div id="grupo-filtro-conteudo" class="transition-all duration-300 overflow-hidden" style="max-height: 1500px;">
+                    <div class="p-3.5 space-y-2.5">
+                        <!-- Caixinhas de Seleção Múltipla: RISP -->
+                        <div class="space-y-1">
+                            <div class="flex justify-between items-center text-[10px] text-emerald-300 font-semibold">
+                                <div class="flex items-center gap-1">
+                                    <button type="button" id="btn-toggle-risp-container" class="p-0.5 rounded text-emerald-300 hover:text-white hover:bg-emerald-900/50 transition-colors cursor-pointer flex items-center justify-center" title="Recolher / Expandir RISP">
+                                        <svg id="icon-toggle-risp" class="w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path></svg>
+                                    </button>
+                                    <span>RISP <span id="risp-count-badge" class="text-[9px] text-emerald-400 font-normal">(0 sel.)</span></span>
+                                </div>
+                                <div class="flex gap-1.5 text-[9px]">
+                                    <button type="button" id="btn-risp-todas" class="text-emerald-400 hover:text-white underline cursor-pointer">Todas</button>
+                                    <span class="text-emerald-700">•</span>
+                                    <button type="button" id="btn-risp-nenhuma" class="text-emerald-400 hover:text-white underline cursor-pointer">Limpar</button>
+                                </div>
+                            </div>
+                            <div id="container-risp-checkboxes" class="grid grid-cols-2 gap-1 bg-[#08281e] p-2 rounded-lg border border-brand-border max-h-28 overflow-y-auto text-xs transition-all">
+                                <!-- Gerado dinamicamente via UIController -->
+                            </div>
+                        </div>
+
+                        <!-- Caixinhas de Seleção Múltipla: AIS -->
+                        <div class="space-y-1">
+                            <div class="flex justify-between items-center text-[10px] text-emerald-300 font-semibold">
+                                <div class="flex items-center gap-1">
+                                    <button type="button" id="btn-toggle-ais-container" class="p-0.5 rounded text-emerald-300 hover:text-white hover:bg-emerald-900/50 transition-colors cursor-pointer flex items-center justify-center" title="Recolher / Expandir AIS">
+                                        <svg id="icon-toggle-ais" class="w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path></svg>
+                                    </button>
+                                    <span>AIS <span id="ais-count-badge" class="text-[9px] text-emerald-400 font-normal">(0 sel.)</span></span>
+                                </div>
+                                <div class="flex gap-1.5 text-[9px]">
+                                    <button type="button" id="btn-ais-todas" class="text-emerald-400 hover:text-white underline cursor-pointer">Todas</button>
+                                    <span class="text-emerald-700">•</span>
+                                    <button type="button" id="btn-ais-nenhuma" class="text-emerald-400 hover:text-white underline cursor-pointer">Limpar</button>
+                                </div>
+                            </div>
+                            <div id="container-ais-checkboxes" class="grid grid-cols-3 gap-1 bg-[#08281e] p-2 rounded-lg border border-brand-border max-h-32 overflow-y-auto text-xs transition-all">
+                                <!-- Gerado dinamicamente via UIController -->
+                            </div>
+                        </div>
+
+                        <!-- Filtro Adicional por Atributo de Corporação / Força de Segurança -->
+                        <div>
+                            <label class="text-[10px] text-emerald-300 font-semibold block mb-1">Corporação / Força de Segurança</label>
+                            <select id="filtro-forca" class="w-full bg-[#08281e] border border-brand-border rounded-lg p-1.5 text-xs text-white focus:border-brand-orange outline-none">
+                                <option value="">Todas as Forças</option>
+                                <option value="PMCE">Polícia Militar (PMCE)</option>
+                                <option value="CBMCE">Corpo de Bombeiros (CBMCE)</option>
+                                <option value="PCCE">Polícia Civil (PCCE)</option>
+                                <option value="PEFOCE">Perícia Forense (PEFOCE)</option>
+                            </select>
+                        </div>
+
+                        <div class="flex gap-2 pt-1">
+                            <button id="btn-aplicar-filtro" class="flex-1 bg-brand-orange hover:bg-orange-600 text-white py-1.5 px-3 rounded-lg text-xs font-bold transition shadow cursor-pointer">Aplicar Filtro</button>
+                            <button id="btn-limpar-filtro" class="bg-brand-light/40 hover:bg-brand-light text-emerald-200 hover:text-white py-1.5 px-3 rounded-lg text-xs font-bold transition cursor-pointer">Limpar</button>
+                        </div>
+                        <p id="filtro-status-texto" class="text-[10px] text-emerald-400 italic text-center hidden"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rodapé Fixo da Barra Lateral (NÃO é suprimido pela barra de rolagem) -->
+        <div class="p-3.5 border-t border-brand-border bg-brand-dark/95 backdrop-blur-md flex-shrink-0 z-10 shadow-lg">
+            <button onclick="app.uiController.entrarModoImpressao()" class="w-full relative overflow-hidden group bg-brand-orange text-white font-bold py-3 rounded-xl text-xs transition-all shadow-lg hover:shadow-brand-orange/30 hover:-translate-y-0.5 cursor-pointer">
+                <span class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-in-out"></span>
+                <span class="relative flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                    Gerar Relatório (PDF)
+                </span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Mapa Principal (Full-bleed 100%) -->
+    <main class="relative w-full h-full overflow-hidden">
+        <!-- Barra de Ferramentas Fixa no Topo (Modo Relatório A4) -->
+        <div class="print-controls flex-wrap justify-center">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-brand-orange/20 border border-brand-orange/40 flex items-center justify-center text-brand-orange shrink-0">
+                    <svg class="w-5 h-5 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-white text-xs font-bold flex items-center gap-1.5">
+                        Estúdio de Enquadramento A4
+                        <span id="print-mode-tag" class="text-[9px] bg-brand-orange text-white font-black px-1.5 py-0.2 rounded uppercase tracking-wider">Paisagem (190 x 115 mm)</span>
+                    </span>
+                    <span class="text-emerald-300 text-[10px]">Posicione e dê zoom no mapa diretamente no enquadramento da folha para impressão 100% fiel.</span>
+                </div>
+            </div>
+
+            <!-- Seletores de Formato: Paisagem, Retrato, Ajuste Livre -->
+            <div class="flex items-center bg-[#052018] p-1 rounded-xl border border-brand-border gap-1">
+                <button type="button" id="btn-modo-paisagem" onclick="app.uiController.setModoEnquadramento('paisagem')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-brand-orange text-white cursor-pointer shadow">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2" stroke-width="2"/></svg>
+                    Paisagem
+                </button>
+                <button type="button" id="btn-modo-retrato" onclick="app.uiController.setModoEnquadramento('retrato')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 text-emerald-300 hover:text-white hover:bg-emerald-900/50 cursor-pointer">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2" stroke-width="2"/></svg>
+                    Retrato
+                </button>
+                <button type="button" id="btn-modo-livre" onclick="app.uiController.setModoEnquadramento('livre')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 text-emerald-300 hover:text-white hover:bg-emerald-900/50 cursor-pointer">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+                    Ajuste Livre
+                </button>
+            </div>
+
+            <!-- Controle de Altura para Ajuste Livre (aparece ao clicar em Ajuste Livre) -->
+            <div id="container-controle-altura-livre" class="hidden flex items-center gap-2 bg-[#052018] px-3 py-1 rounded-xl border border-brand-border">
+                <span class="text-[10px] text-emerald-300 font-bold">Altura:</span>
+                <input type="range" id="slider-altura-livre" min="65" max="150" value="115" step="5" class="w-24 accent-brand-orange cursor-pointer" oninput="app.uiController.ajustarAlturaLivre(this.value)">
+                <span id="label-altura-livre" class="text-[10px] font-mono text-white font-bold min-w-[45px]">115 mm</span>
+            </div>
+
+            <!-- Botões de Zoom do Mapa -->
+            <div class="flex items-center gap-1 border-l border-r border-brand-border/60 px-2.5">
+                <button type="button" onclick="app.layerManager.map.zoomIn()" class="w-7 h-7 bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 hover:text-white rounded-lg font-black text-sm border border-brand-border transition cursor-pointer flex items-center justify-center" title="Aproximar Zoom">+</button>
+                <button type="button" onclick="app.layerManager.map.zoomOut()" class="w-7 h-7 bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 hover:text-white rounded-lg font-black text-sm border border-brand-border transition cursor-pointer flex items-center justify-center" title="Afastar Zoom">-</button>
+            </div>
+
+            <!-- Ações: Cancelar e Confirmar -->
+            <div class="flex items-center gap-2">
+                <button id="btn-cancelar-impressao" onclick="app.uiController.sairModoImpressao()" class="px-3.5 py-2 bg-gray-600 hover:bg-gray-500 text-white rounded-lg font-bold text-xs transition shadow-md cursor-pointer">
+                    Cancelar
+                </button>
+                <button id="btn-confirmar-impressao" onclick="app.uiController.executarImpressao()" class="px-4 py-2 bg-brand-orange hover:bg-orange-600 text-white rounded-lg font-bold text-xs transition shadow-lg cursor-pointer flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                    Confirmar e Imprimir
+                </button>
+            </div>
+        </div>
+
+        <!-- Widget de Logomarcas Institucionais do Mapa Digital (Canto Inferior Direito - Dobro do Tamanho sobrepondo attribution) -->
+        <div id="map-institutional-logos" class="absolute bottom-3 right-3 z-[999] bg-white/95 hover:bg-white backdrop-blur-md px-4 py-2 rounded-xl shadow-2xl border border-black/15 flex items-center gap-4 transition-all no-print pointer-events-auto" title="IDE-SUPESP | DIESP | Governo do Estado do Ceará">
+            <img src="assets/images/DIESP_nano_v3.jpg" alt="Logo DIESP" class="h-12 w-auto object-contain rounded drop-shadow-sm" title="Diretoria de Estratégia de Segurança Pública">
+            <div class="h-9 w-[1px] bg-gray-300"></div>
+            <img src="assets/images/Logo_supesp.png" alt="Logo SUPESP" class="h-12 w-auto object-contain rounded drop-shadow-sm" title="Superintendência de Pesquisa e Estratégia de Segurança Pública">
+            <div class="h-9 w-[1px] bg-gray-300"></div>
+            <img src="assets/images/Logo_governo%20estado.png" alt="Governo do Estado do Ceará" class="h-12 w-auto object-contain rounded drop-shadow-sm" title="Governo do Estado do Ceará">
+        </div>
+
+        <!-- Folha 1 da Impressão (Na tela normal, atua como container do mapa full-screen) -->
+        <div id="print-sheet-1" class="w-full h-full relative print-sheet">
+            <!-- Cabeçalho Oficial da Folha 1: Apenas as logomarcas centralizadas -->
+            <div id="print-sheet-1-header" class="print-only print-header flex items-center justify-center gap-8 border-b-2 border-black pb-2 mb-1.5">
+                <img src="assets/images/DIESP_nano_v3.jpg" alt="Logo DIESP" class="h-10 w-auto object-contain">
+                <div class="h-8 w-[1px] bg-gray-300"></div>
+                <img src="assets/images/Logo_supesp.png" alt="Logo SUPESP" class="h-9 w-auto object-contain">
+                <div class="h-8 w-[1px] bg-gray-300"></div>
+                <img src="assets/images/Logo_governo%20estado.png" alt="Governo do Estado do Ceará" class="h-9 w-auto object-contain">
+            </div>
+
+            <!-- Título Oficial Cartográfico da Folha 1 (Vem antes do frame do mapa) -->
+            <div id="print-sheet-1-title" class="print-only text-center my-1">
+                <h2 class="font-black text-[13px] uppercase tracking-wider text-orange-600">
+                    RELATÓRIO CARTOGRÁFICO IDE-SUPESP
+                </h2>
+            </div>
+
+            <!-- Moldura do Mapa (Adaptada para Tela Cheia e Impressão) -->
+            <div id="print-map-frame" class="w-full h-full relative">
+                <div id="map" class="absolute inset-0 w-full h-full"></div>
+
+                <!-- Decorações Cartográficas Fixas dentro do Mapa (Ativadas na Impressão Oficial) -->
+                <div id="print-map-decorations" class="print-only">
+                    <!-- Rosa dos Ventos Interna -->
+                    <div class="absolute top-3 right-3 bg-white/95 p-1.5 rounded-md border border-black shadow-md z-[1000] flex flex-col items-center">
+                        <svg viewBox="0 0 100 100" class="w-10 h-10">
+                            <polygon points="50,8 59,50 50,44" fill="#ea580c"/>
+                            <polygon points="50,8 41,50 50,44" fill="#000000"/>
+                            <polygon points="50,92 59,50 50,44" fill="#64748b"/>
+                            <polygon points="50,92 41,50 50,44" fill="#94a3b8"/>
+                            <polygon points="8,50 44,50 50,41" fill="#64748b"/>
+                            <polygon points="8,50 44,50 50,59" fill="#94a3b8"/>
+                            <polygon points="92,50 56,50 50,41" fill="#64748b"/>
+                            <polygon points="92,50 56,50 50,59" fill="#94a3b8"/>
+                            <circle cx="50" cy="50" r="3.5" fill="#000000"/>
+                            <text x="50" y="7" font-size="11" font-family="Inter, sans-serif" font-weight="900" fill="#ea580c" text-anchor="middle">N</text>
+                        </svg>
+                    </div>
+
+                    <!-- Escala Gráfica Métrica Interna Fracionada Oficial -->
+                    <div id="print-scale-badge" class="absolute bottom-3 left-3 bg-white/95 px-2.5 py-1.5 rounded border border-black shadow-md z-[1000] text-black flex flex-col items-center" style="-webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;">
+                        <div id="print-scale-ticks-display" class="flex justify-between w-full font-mono text-[7.5px] font-black text-black leading-none mb-0.5" style="width: 96px;">
+                            <span>0</span>
+                            <span id="print-scale-mid">5</span>
+                            <span id="print-scale-max">10 km</span>
+                        </div>
+                        <div id="print-scale-bar-display" class="flex border border-black h-2.5 shadow-sm overflow-hidden" style="width: 96px; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;">
+                            <div style="width: 25%; height: 100%; background-color: #000000 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;"></div>
+                            <div style="width: 25%; height: 100%; background-color: #ffffff !important; border-left: 1px solid #000; border-right: 1px solid #000; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;"></div>
+                            <div style="width: 25%; height: 100%; background-color: #000000 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;"></div>
+                            <div style="width: 25%; height: 100%; background-color: #ffffff !important; border-left: 1px solid #000; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;"></div>
+                        </div>
+                        <span id="print-scale-text-display" class="text-[7.5px] font-bold text-gray-800 mt-0.5 uppercase tracking-wider">Escala Gráfica</span>
+                    </div>
+
+                    <!-- Legenda Cartográfica Flutuante no Mapa -->
+                    <div id="print-legend-badge" class="absolute bottom-3 right-3 bg-white/95 p-2 rounded border border-black shadow-md z-[1000] max-w-[260px] text-[8px] text-black">
+                        <b class="text-[8.5px] uppercase tracking-wider block border-b border-black pb-0.5 mb-1 text-orange-700">Legenda Cartográfica</b>
+                        <div id="print-legend-content" class="space-y-1"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resumo Territorial da Folha 1 (abaixo do mapa) -->
+            <div id="print-sheet-1-summary" class="print-only print-data mt-2 text-[8.5px] text-gray-800"></div>
+
+            <!-- Rodapé Institucional Padronizado da Folha 1 -->
+            <div id="print-sheet-1-footer" class="print-only print-footer font-semibold text-[8px] border-t-2 border-black pt-2 mt-auto text-gray-800 flex justify-between items-end">
+                <div class="text-left leading-tight space-y-0.5">
+                    <p class="font-bold text-gray-900 uppercase">GOVERNO DO ESTADO DO CEARÁ | SSPDS | SUPESP</p>
+                    <p class="text-gray-800">Superintendência de Pesquisa e Estratégia de Segurança Pública (SUPESP)</p>
+                    <p class="text-gray-700">Fonte: IDE-Supesp. Elaboração: Diretoria de Estratégia de Segurança Pública (DIESP/SUPESP)</p>
+                </div>
+                <div class="text-right leading-tight space-y-0.5 shrink-0">
+                    <p><b>Emissão:</b> <span class="print-footer-emissao"></span></p>
+                    <p><b>SRC:</b> WGS 84 / SIRGAS 2000 (EPSG:4326)</p>
+                    <p><b>Filtro:</b> <span class="print-footer-filtro font-bold text-orange-700">Geral / Sem Filtro</span></p>
+                    <p class="font-black text-gray-900 mt-0.5"><span id="print-page-1-number">Folha 1 de 1</span></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Container para Folhas Subsequentes (Tabelas de Atributos Paginadas) -->
+        <div id="print-additional-sheets" class="print-only"></div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- MarkerCluster e SubGroup para Agrupamento Inteligente por Escala -->
+    <script src="vendor/leaflet.markercluster.js"></script>
+    <script src="vendor/leaflet.featuregroup.subgroup.js"></script>
+
+    <!-- Módulos Extras para Interoperabilidade e Visualização Avançada -->
+    <script src="https://unpkg.com/shpjs@latest/dist/shp.js"></script>
+    <script src="https://unpkg.com/@tmcw/togeojson"></script>
+    <script src="vendor/geopackage.min.js"></script>
+    <script src="vendor/shpwrite.js"></script>
+
+    <!-- Suporte a Projeções e Dados Raster Georreferenciados (GeoTIFF / Georaster / Proj4) -->
+    <script src="vendor/proj4.js"></script>
+    <script src="vendor/georaster.browser.bundle.min.js"></script>
+    <script src="vendor/georaster-layer-for-leaflet.min.js"></script>
+
+    <!-- Módulos da Aplicação (IDE) com anti-cache v20260923_2 -->
+    <script src="data/generated/camadas-data.js"></script>
+    <script src="js/core/compose-features.js"></script>
+    <script src="js/config/layers.js"></script>
+    <script src="js/config/app-config.js"></script>
+    <script src="js/data/local-layer-source.js"></script>
+    <script src="js/map/map-core.js"></script>
+    <script src="js/map/authenticated-tiles.js"></script>
+    <script src="js/layers/layer-manager.js"></script>
+    <script src="js/layers/import.js"></script>
+    <script src="js/layers/ogc.js"></script>
+    <script src="js/layers/attributes.js"></script>
+    <script src="js/layers/selection.js"></script>
+    <script src="js/layers/export.js"></script>
+    <script src="js/layers/print.js"></script>
+    <script src="js/layers/planet.js"></script>
+    <script src="js/layers/raster.js"></script>
+    <script src="js/ui/ui-controller.js"></script>
+    <script src="js/ui/filters.js"></script>
+    <script src="js/ui/layer-panel.js"></script>
+    <script src="js/ui/interoperability.js"></script>
+    <script src="js/ui/planet.js"></script>
+    <script src="js/ui/raster-services.js"></script>
+    <script src="js/ui/raster-files.js"></script>
+    <script src="js/ui/print.js"></script>
+<script src="js/bootstrap.js"></script>
+</body>
+</html>

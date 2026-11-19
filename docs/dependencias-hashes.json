@@ -1,0 +1,47 @@
+[
+  {
+    "arquivo": "app/vendor/geopackage.min.js",
+    "bytes": 1036137,
+    "sha256": "855fb3aa81d25ee0613fb52268b8f9a2135c8e1839f2061a3578b35a6857b17b"
+  },
+  {
+    "arquivo": "app/vendor/georaster-layer-for-leaflet.min.js",
+    "bytes": 485051,
+    "sha256": "65c185ed731ef877f7f60cc97acd1c9374ec477998e70a5258d9357c84dcac2b"
+  },
+  {
+    "arquivo": "app/vendor/georaster.browser.bundle.min.js",
+    "bytes": 580051,
+    "sha256": "b782c68192378940ba83296b66090eaf523dc264b581d30fd68564c4f9cf1b81"
+  },
+  {
+    "arquivo": "app/vendor/leaflet.featuregroup.subgroup.js",
+    "bytes": 2194,
+    "sha256": "95337c0583cd72f86377c0c50ce58fb4d6d859c404cfde123c460709a10397b9"
+  },
+  {
+    "arquivo": "app/vendor/leaflet.markercluster.js",
+    "bytes": 34086,
+    "sha256": "1d8b6d5e7d6cb47cace5941c20f03abdc0a98f411aa20904ce5cd615e947cd84"
+  },
+  {
+    "arquivo": "app/vendor/MarkerCluster.css",
+    "bytes": 872,
+    "sha256": "614dea0a98ff3f4ead74f04918f6b1d1b9ba435c25b5fc23b21a394d1e3e4d87"
+  },
+  {
+    "arquivo": "app/vendor/MarkerCluster.Default.css",
+    "bytes": 1287,
+    "sha256": "61258232d98d64dc2a7b1e02130d67421bc5b9bda5994eef70228ff97570c170"
+  },
+  {
+    "arquivo": "app/vendor/proj4.js",
+    "bytes": 89888,
+    "sha256": "b6c8e50e24570d202cb9000baf5ded6bbe0bcc3c357ce7f4c9f3c6301d8599f5"
+  },
+  {
+    "arquivo": "app/vendor/shpwrite.js",
+    "bytes": 219935,
+    "sha256": "b50b01c3717bef40da21a3f026a073488079f6090fa1a7ee755bf7ad089229ed"
+  }
+]

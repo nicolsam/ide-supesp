@@ -1,0 +1,18 @@
+{
+"type": "FeatureCollection",
+"name": "und_pefoce_supesp_2026",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "fid": 1, "nm_unid": "Núcleo de Perícia Forense - da Capital", "endereco": "Avenida Presidente Castelo Branco, 901 – Moura Brasil, Fortaleza–CE, CEP 60010-000", "lim_risp": "RISP CAPITAL OESTE" }, "geometry": { "type": "Point", "coordinates": [ -38.536471199999987, -3.7185559, 0.0 ] } },
+{ "type": "Feature", "properties": { "fid": 2, "nm_unid": "Núcleo de Perícia Forense - da Região do Vale do Curu", "endereco": "Avenida Geraldo Azevedo Gomes, 3000 – Julho II, Itapipoca–CE, CEP 62509-899", "lim_risp": "RISP NORDESTE" }, "geometry": { "type": "Point", "coordinates": [ -39.568108300000013, -3.46868, 0.0 ] } },
+{ "type": "Feature", "properties": { "fid": 3, "nm_unid": "Núcleo de Perícia Forense - da Região Norte", "endereco": "Avenida Jonh Sanford, 2895 – Nossa Senhora de Fátima, Sobral–CE, CEP 62034-001", "lim_risp": "RISP NORTE" }, "geometry": { "type": "Point", "coordinates": [ -40.3739614, -3.6681815, 0.0 ] } },
+{ "type": "Feature", "properties": { "fid": 4, "nm_unid": "Núcleo de Perícia Forense - dos Sertões de Crateús", "endereco": "BR-226, 796-A – Venâncio, Crateús–CE, CEP 63700-000", "lim_risp": "RISP NORTE" }, "geometry": { "type": "Point", "coordinates": [ -40.647038136919576, -5.18684075760017, 0.0 ] } },
+{ "type": "Feature", "properties": { "fid": 5, "nm_unid": "Núcleo de Perícia Forense - dos Sertões de Canindé", "endereco": "Avenida Francisco Cordeiro Campos, 912 – Centro, Canindé–CE, CEP 62700-000", "lim_risp": "RISP NORDESTE" }, "geometry": { "type": "Point", "coordinates": [ -39.3190014, -4.361616, 0.0 ] } },
+{ "type": "Feature", "properties": { "fid": 6, "nm_unid": "Núcleo de Perícia Forense - da Região Central", "endereco": "Rua Alto do Boqueirão, S/N – Centro, Quixeramobim–CE, CEP 63800-000", "lim_risp": "RISP SUDESTE" }, "geometry": { "type": "Point", "coordinates": [ -39.311891173316731, -5.194930868866174, 0.0 ] } },
+{ "type": "Feature", "properties": { "fid": 7, "nm_unid": "Núcleo de Perícia Forense da Região - do Vale do Jaguaribe", "endereco": "Tv. Antonio Cordeiro – Centro, Tabuleiro da Vaquejada, CE-356 – Russas–CE, CEP 62900-000", "lim_risp": "RISP SUDESTE" }, "geometry": { "type": "Point", "coordinates": [ -37.985462688608251, -4.924241186568364, 0.0 ] } },
+{ "type": "Feature", "properties": { "fid": 8, "nm_unid": "Núcleo de Perícia Forense - dos Sertões dos Inhamuns", "endereco": "Expedito Zacarias, S/N – Manoel Mota, Tauá–CE, CEP 63660-000", "lim_risp": "RISP SUL" }, "geometry": { "type": "Point", "coordinates": [ -40.2881638, -6.0120744, 0.0 ] } },
+{ "type": "Feature", "properties": { "fid": 9, "nm_unid": "Núcleo de Perícia Forense - da Região Centro Sul", "endereco": "Rua João Pessoa, 358 – Centro, Iguatu–CE, CEP 63500-000", "lim_risp": "RISP SUL" }, "geometry": { "type": "Point", "coordinates": [ -39.2986036, -6.3577808, 0.0 ] } },
+{ "type": "Feature", "properties": { "fid": 10, "nm_unid": "Núcleo de Perícia Forense - da Região Sul", "endereco": "Avenida Tenente Raimundo Rocha, S/N – Planalto, Juazeiro do Norte–CE, CEP 60040-360", "lim_risp": "RISP SUL" }, "geometry": { "type": "Point", "coordinates": [ -39.305206849180962, -7.245779890951647, 0.0 ] } },
+{ "type": "Feature", "properties": { "fid": 42, "nm_unid": "Núcleo de Perícia Forense - de Tianguá", "endereco": "Rua Ananias Alex Silva dos Santos, Bairro Vereador João Albuquerque, Tianguá. CEP 62323060", "lim_risp": "RISP NORTE" }, "geometry": { "type": "Point", "coordinates": [ -41.007446239888566, -3.746813632434003, 0.0 ] } }
+]
+}

@@ -1,0 +1,34 @@
+{
+  "data": "2026-11-19",
+  "ambiente": "Windows / Edge headless / Playwright 1.62.1",
+  "rar_sha256": "f32a34969f50d4b92ce23d291d789cce8fbf0d9c19284ad07174b2b80af843bd",
+  "comparacoes": [
+    {
+      "estado": "initial",
+      "identico": true,
+      "sha256": "7cbb2f45113af44ca3e8bb809c571e399463226a54e9f5d28fd5583ec7e9776e"
+    },
+    {
+      "estado": "collapsed",
+      "identico": true,
+      "sha256": "43be1be1267b058e61ea986d0d8f15054ed55cfb532af8eb8a05c08e27f9b674"
+    },
+    {
+      "estado": "metadata",
+      "identico": true,
+      "sha256": "ce30a115b1689bf9b588f5a57a03fb45069dc78dcbeb48fddc9a30c40b721c27"
+    },
+    {
+      "estado": "print",
+      "identico": true,
+      "sha256": "d89910b7f52b5576538ccc5605246bf56143b301c99be0a710b02b2ef7c204de"
+    },
+    {
+      "estado": "mobile",
+      "identico": true,
+      "sha256": "c6b300d35924963c84992003bd926c4f1ac46dcf53584c465a838a2af598e40e"
+    }
+  ],
+  "camadas": 21,
+  "grupos_estruturais": 9
+}

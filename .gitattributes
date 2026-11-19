@@ -1,0 +1,15 @@
+* text=auto
+*.js text eol=lf
+*.cjs text eol=lf
+*.json text eol=lf
+*.geojson text eol=lf
+*.md text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.py text eol=lf
+*.png binary
+*.jpg binary
+*.ico binary
+# Preserve the bytes of inherited third-party bundles and source datasets.
+app/vendor/* -text
+app/data/standard/* -text
