@@ -7,7 +7,7 @@ Fonte: `app/data/standard/`. IDs e nomes preservados do original.
 | risp | Regiões Integradas de Segurança Pública (RISP) | Supesp_Poligono_RISP_2026.geojson | 8 | MultiPolygon | area_km2, fid, nome_risp, pop_2025 |
 | ais | Áreas Integradas de Segurança Pública (AIS) | Supesp_Poligono_AIS_2026.geojson | 34 | MultiPolygon | area_km2, fid, nome_ais, nome_risp, pop_2025 |
 | ciops_celulas | CIOPS - Células | Supesp_Poligono_Células_CIOPS_2026.geojson | 5 | MultiPolygon | CIOPS_Células, RISP, fid |
-| ciops_nucleos | CIOPS - Núcleos | Supesp_Poligono_Núcleos_CIOPS_2026.geojson | 18 | MultiPolygon | AIS_2026, CIOPS_Células, CIOPS_NÚCLEOS, RISP, auxiliary_storage_labeling_positionx, auxiliary_storage_labeling_positiony, fid |
+| ciops_nucleos | CIOPS - Núcleos | Supesp_Poligono_Núcleos_CIOPS_2026.geojson | 18 | MultiPolygon | AIS_2026, CIOPS_Células, CIOPS_NÚCLEOS, RISP, fid |
 | crpm | Polícia Militar - Comando Regional (CRPM) | Supesp_Poligono_CRPM_2026.geojson | 8 | MultiPolygon | area_km2, fid, nome_crpm, nome_risp, pop_2025 |
 | bpm | Polícia Militar - Batalhões (BPM) | Supesp_Poligono_BPM_2026.geojson | 34 | MultiPolygon | area_km2, fid, nome_ais, nome_bpm, nome_crpm, nome_risp, pop_2025 |
 | cia_bpm | Polícia Militar - Companhias (CIA BPM) | Supesp_Poligono_CIA_BPM_2026_2.geojson | 83 | MultiPolygon | fid, nome_ais, nome_bpm, nome_cia_bpm, nome_crpm, nome_risp |
