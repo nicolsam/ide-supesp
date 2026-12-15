@@ -21,7 +21,9 @@ flowchart LR
 
 ## Inicialização e organização
 
-`index.html` mantém scripts clássicos em ordem explícita: dependências → dados → configuração → fonte de dados → mapa → classes e recursos → bootstrap. Não usar `async` nos scripts dependentes.
+O Vite compila `app/index.html` e os módulos ES em `dist/`. O [arquivo de configuração](../vite.config.js) preserva as URLs dos GeoJSON, das imagens de impressão e dos scripts clássicos. Leaflet é carregado antes dos plugins que estendem `window.L`. Os arquivos de `app/vendor/` continuam locais. O pacote `camadas-data.js` permanece separado do JavaScript compilado.
+
+O módulo `js/webgis.js` registra as extensões com `composeFeatures` antes da inicialização. Ao importar um KML ou ZIP, o navegador carrega sob demanda o módulo local de toGeoJSON ou shpjs. O Tailwind lê o HTML e os módulos em `app/js/` durante o build. Ao criar uma classe dinâmica, inclua o nome completo no código para que o Tailwind a detecte.
 
 `bootstrap.js` cria `window.app`, aguarda `DOMContentLoaded`, instancia `MapCore`, `LayerManager` e `UIController` e aguarda `initLayers()`. O controlador renderiza menus antes da conclusão assíncrona das camadas. As camadas carregam em paralelo por `Promise.allSettled`; restauração de visibilidade e escala ocorrem depois.
 

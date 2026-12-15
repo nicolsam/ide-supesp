@@ -36,3 +36,10 @@ O Buildx gerou `ide-supesp:0.1.0-local-amd64` com `--platform linux/amd64 --load
 - A raiz publicada continha exatamente os 63 arquivos versionados. Os testes HTTP pelo proxy confirmaram o conteúdo, gzip, 304 na revalidação, GeoJSON e 404. O Chromium carregou as 21 camadas sem erros locais e os cinco pares de capturas coincidiram.
 - Em uma cópia temporária do projeto, o [build de entrega](operacao.md#build-de-entrega) registrou a versão e a revisão de teste e excluiu um GeoJSON fictício fora do Git. As referências de desenvolvimento e produção foram verificadas com `docker compose config`.
 - Permanecem pendentes a execução nativa AMD64 e os testes do registry privado, Portainer, DNS, HTTPS e serviços geográficos institucionais. O proxy do ensaio usou HTTP local.
+
+## Migração para npm e Vite em 15/12/2026
+
+- O build com Vite 8.4.4 passou nos nove grupos de testes. O verificador de dados confirmou a equivalência das 21 camadas. Os arquivos originais em `app/data/`, `app/vendor/` e `app/assets/` foram preservados.
+- O servidor de desenvolvimento e o preview carregaram o WebGIS no Chromium. Com HTTPS externo bloqueado, a suíte passou nas verificações de camadas, filtros, exportação, impressão, preferências e importação de GeoJSON, KML e Shapefile ZIP sintéticos.
+- Na comparação com a imagem anterior, o Playwright confirmou os mesmos controles, estados e contagens. Com a minificação do CSS desativada para preservar as transparências, as capturas de impressão e celular ficaram idênticas. A comparação por pixel detectou diferenças de cor em um pixel na tela inicial, um no painel recolhido e três nos metadados.
+- A imagem Linux AMD64 emulada executou o Nginx sem Node.js, npm ou `node_modules`. Os 51 arquivos de `dist/` coincidiram com a distribuição servida por HTTP. A página na porta 8080 carregou as 21 camadas, Leaflet, Inter e os estilos com todas as requisições externas bloqueadas. Esse teste cobre os recursos locais. Os mapas-base e geosserviços reais ainda dependem de rede.

@@ -2,26 +2,26 @@
 
 ## Desenvolvimento e distribuição
 
-Executar a partir da raiz do repositório conforme o README. Python e Node são ferramentas locais de manutenção/teste; não são backend da aplicação. A publicação consiste exclusivamente no conteúdo de `app/`, mantendo a hierarquia. Não publicar `.git`, `docs`, `tests`, `.env`, resultados de teste ou arquivos do workspace pai.
+Executar a partir da raiz do repositório conforme o README. O Vite compila `app/` em `dist/`. A publicação inclui exclusivamente o conteúdo de `dist/`, mantendo a hierarquia. Python é usado na manutenção dos dados. Não publicar `.git`, `docs`, `tests`, `.env`, resultados de teste ou arquivos do workspace pai.
 
 O servidor HTTP da imagem entrega os arquivos do WebGIS. Domínios, TLS, política de acesso, coleta de logs e monitoramento do ambiente ficam com a infraestrutura. CORS para serviços externos é responsabilidade desses serviços.
 
-O catálogo visual está em `js/config/layers.js`; mapas-base, dicionários e parâmetros raster em `js/config/app-config.js`; o Tailwind é configurado em arquivo próprio. Preservar a ordem dos scripts no HTML. Credenciais são fornecidas pela interface; nenhum segredo deve ser incluído na distribuição estática.
+O catálogo está em `app/js/config/layers.js`. Mapas-base, dicionários e parâmetros raster ficam em `app/js/config/app-config.js`. O tema do Tailwind fica em `tailwind.config.cjs`. Credenciais são fornecidas pela interface; nenhum segredo deve ser incluído na distribuição estática.
 
 ## Imagem Docker e Portainer
 
-O formulário da IDE SUPESP, seções 12.2 e 14.2.2, prevê um servidor web para `app/`. O [Dockerfile](../Dockerfile) empacota os arquivos com Nginx sem privilégios de root. O Portainer gerencia a execução do contêiner. O navegador executa o WebGIS e consulta os serviços externos diretamente. GeoNode, GeoServer e PostGIS têm implantação independente.
+O formulário da IDE SUPESP, seções 12.2 e 14.2.2, prevê um servidor web para `app/`. O [Dockerfile](../Dockerfile) usa Node na plataforma do construtor para executar `npm ci` e `npm run build`. O estágio final copia `dist/` para o Nginx sem privilégios de root na plataforma de destino. O Portainer gerencia a execução do contêiner. O navegador executa o WebGIS e consulta os serviços externos diretamente. GeoNode, GeoServer e PostGIS têm implantação independente.
 
 ```text
-Navegador → HTTPS → proxy institucional → HTTP ide-supesp:8080 → arquivos de app/
-Navegador → HTTPS → CDNs, mapas-base e serviços WMS/WFS
+Navegador → HTTPS → proxy institucional → HTTP ide-supesp:8080 → arquivos de dist/
+Navegador → HTTPS → mapas-base, busca e serviços WMS/WFS
 ```
 
-A [configuração do Nginx](../docker/default.conf) serve a aplicação em `/`. Os GeoJSON usam `application/geo+json` e arquivos ausentes retornam 404. O servidor oferece gzip e solicita revalidação do cache porque as URLs permanecem iguais entre versões. O Docker consulta `/healthz`, que serve o próprio `index.html`. Esse teste cobre o servidor e a página inicial. A validação das camadas e integrações requer os [testes do WebGIS](testes.md).
+A [configuração do Nginx](../docker/default.conf) serve a aplicação em `/`. Os GeoJSON usam `application/geo+json` e arquivos ausentes retornam 404. O servidor oferece gzip e solicita revalidação do cache porque o HTML, os GeoJSON e o pacote de camadas mantêm URLs estáveis entre versões. O Docker consulta `/healthz`, que serve o próprio `index.html`. Esse teste cobre o servidor e a página inicial. A validação das camadas e integrações requer os [testes do WebGIS](testes.md).
 
 ### Validação local
 
-Siga o [README](../README.md#validar-com-docker). O primeiro build baixa a base pública do Nginx. A [lista de inclusão](../.dockerignore) limita o contexto aos arquivos de distribuição e configuração. Revise-a ao adicionar novos formatos ou diretórios. O build com `.` inclui arquivos locais que correspondam aos padrões, mesmo que ainda estejam fora do Git.
+Siga o [README](../README.md#validar-com-docker). O primeiro build baixa as bases públicas de Node e Nginx e as dependências do npm. A [lista de inclusão](../.dockerignore) limita o contexto aos arquivos de distribuição e configuração. Revise-a ao adicionar novos formatos ou diretórios. O build com `.` inclui arquivos locais que correspondam aos padrões, mesmo que ainda estejam fora do Git.
 
 ### Build de entrega
 
@@ -30,7 +30,8 @@ Depois que o Dockerfile, a configuração e os arquivos do WebGIS estiverem vers
 ```sh
 commit=$(git rev-parse --verify HEAD)
 versao=0.1.1
-git archive --format=tar "$commit" .dockerignore Dockerfile docker/default.conf app/ |
+git archive --format=tar "$commit" .dockerignore Dockerfile docker/default.conf \
+  package.json package-lock.json vite.config.js tailwind.config.cjs app/ |
   docker buildx build --platform linux/amd64 --load \
     --build-arg APP_VERSION="$versao" --build-arg VCS_REF="$commit" \
     --build-arg BUILD_DATE="$(date -u +%FT%TZ)" -t "ide-supesp:dev-$versao" -
@@ -82,16 +83,16 @@ O remoto `origin` usa HTTPS; a URL SSH equivalente é `git@github.com:nicolsam/i
 ## Versões, atualização e recuperação
 
 - Revisar diffs, executar os testes e atualizar CHANGELOG antes de disponibilizar uma versão.
-- Atualizar bibliotecas em alteração separada; as bibliotecas de produção não foram atualizadas nesta refatoração. URLs sem versão permanecem uma pendência de reprodutibilidade.
+- Atualizar bibliotecas npm com versão exata e revisar o `package-lock.json` junto com o `package.json`. Validar a distribuição gerada e os avisos em `dist/licenses/`.
 - Para backup do projeto, copiar o repositório ou criar `git bundle create backup.bundle --all` em destino aprovado. Manter cópias independentes do material-fonte e das versões publicadas.
-- Para recuperar uma distribuição anterior, usar `git archive --format=zip --output=versao.zip <commit> app` e publicar o conteúdo da pasta `app` desse ZIP. Não sobrescrever alterações locais de manutenção.
+- Para recuperar uma versão, prefira a imagem anterior pelo digest. Se for preciso reconstruir, use o commit completo com seu lockfile e suas configurações de build em um diretório separado.
 - Testar a cópia recuperada em ambiente separado. RPO, RTO, retenção, destino de backups e responsáveis não foram definidos.
 
 ## Diagnóstico
 
 | Sintoma | Conferência |
 |---|---|
-| Interface sem estilo ou mapa | Disponibilidade das CDNs, fontes e Leaflet; console e aba de rede |
+| Interface sem estilo ou mapa | Arquivos em `dist/assets/` e `dist/vendor/`, resposta HTTP e console do navegador |
 | Camada padrão ausente | ID no catálogo, script de dados, arquivo local, `data:check` e erros de carregamento |
 | WFS aparece como WMS | Fallback original após falha de rede/CORS/formato; conferir resposta do serviço |
 | Imagem Planet indisponível | Credencial autorizada informada pelo usuário, mosaico configurado e validade do serviço |

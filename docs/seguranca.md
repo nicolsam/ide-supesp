@@ -21,7 +21,7 @@ localStorage não é cofre: scripts da mesma origem podem acessá-lo e não há 
 
 ## Dados e comunicações
 
-Mapas-base Esri, fontes Google, bibliotecas CDN, Nominatim e serviços informados pelo usuário recebem requisições do navegador. Consultas de endereço são enviadas ao Nominatim. Arquivos selecionados são lidos por FileReader no navegador; não há endpoint próprio de upload. Exportações criam arquivos locais via Blob/download.
+O navegador carrega bibliotecas de frontend e a fonte Inter da própria aplicação. Mapas-base Esri, Nominatim e serviços informados pelo usuário ainda recebem requisições externas. Consultas de endereço são enviadas ao Nominatim. Arquivos selecionados são lidos por FileReader no navegador; não há endpoint próprio de upload. Exportações criam arquivos locais via Blob/download.
 
 Propriedades das feições são utilizadas em HTML de popups, painéis e relatórios. Não há política central de sanitização implementada. A avaliação e correção de conteúdo não confiável são uma pendência de segurança, especialmente para arquivos e WFS externos. Não foi executado teste de intrusão.
 

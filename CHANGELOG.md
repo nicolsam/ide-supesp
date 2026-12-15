@@ -2,6 +2,8 @@
 
 ## Em desenvolvimento
 
+- Build com Vite e npm, JavaScript em módulos ES e compilação do Tailwind. Leaflet, Inter, shpjs e toGeoJSON passam a ser servidos localmente.
+- Build Docker em dois estágios com distribuição de `dist/` pelo Nginx. Testes de importação de KML e ZIP e validação de scripts, estilos e fontes locais.
 - Empacotamento do WebGIS em imagem Docker com Nginx sem privilégios de root, compressão e verificação de saúde.
 - Inclusão de teste HTTP e exemplo de stack para validação do fluxo GitLab Container Registry e Portainer.
 - Identificação da versão e revisão do WebGIS na imagem e instruções para gerar a entrega a partir de um commit revisado.
