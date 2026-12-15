@@ -1,5 +1,5 @@
 // Catálogo institucional: IDs e simbologia preservados.
-const IDELayers = {
+export const IDELayers = {
         poligonos: [
             // SSPDS / Território: RISP (Superior: mais espesso e escuro) vs AIS (Subordinado: mais fino e claro)
             { id: 'risp', nome: 'Regiões Integradas de Segurança Pública (RISP)', arquivo: 'Supesp_Poligono_RISP_2026.geojson', cor: '#9a3412', fillColor: '#ea580c', weight: 4.5, fillOpacity: 0.15, icone: 'risp', nivel: 'comando' },

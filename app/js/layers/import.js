@@ -1,5 +1,5 @@
 /** LayerManager: import. */
-class LayerManagerImport {
+export class LayerManagerImport {
     async adicionarCamadaExternaArquivo(file) {
         return new Promise((resolve, reject) => {
             const id = 'ext_' + Date.now();
@@ -67,6 +67,7 @@ class LayerManagerImport {
                     const reader = new FileReader();
                     reader.onload = async (e) => {
                         try {
+                            const { default: shp } = await import('shpjs');
                             const geojson = await shp(e.target.result);
                             renderizarGeoJSON(geojson);
                         } catch (err) {
@@ -77,10 +78,11 @@ class LayerManagerImport {
                     reader.readAsArrayBuffer(file);
                 } else if (ext === 'kml') {
                     const reader = new FileReader();
-                    reader.onload = (e) => {
+                    reader.onload = async (e) => {
                         try {
+                            const { kml } = await import('@tmcw/togeojson');
                             const dom = new DOMParser().parseFromString(e.target.result, 'text/xml');
-                            const geojson = toGeoJSON.kml(dom);
+                            const geojson = kml(dom);
                             renderizarGeoJSON(geojson);
                         } catch (err) {
                             reject(err);
@@ -105,5 +107,3 @@ class LayerManagerImport {
         });
     }
 }
-
-composeFeatures(LayerManager, LayerManagerImport);

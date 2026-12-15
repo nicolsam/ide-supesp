@@ -1,5 +1,5 @@
 /** UIController: orchestration and shared state. Feature modules load before bootstrap. */
-class UIController {
+export class UIController {
     constructor(layerManager, mapCore) {
         this.layerManager = layerManager;
         this.mapCore = mapCore;

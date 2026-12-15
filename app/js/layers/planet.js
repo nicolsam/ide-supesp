@@ -1,5 +1,7 @@
+import { IDEConfig } from '../config/app-config.js';
+
 /** LayerManager: planet. */
-class LayerManagerPlanet {
+export class LayerManagerPlanet {
     getPlanetTileUrl(mosaicoId) {
         const mosaic = mosaicoId || this.mosaicoPlanetAtivo;
         const cfg = (typeof IDEConfig !== 'undefined' && IDEConfig.raster) ? IDEConfig.raster : (typeof window !== 'undefined' && window.IDEConfig ? window.IDEConfig.raster : null);
@@ -134,5 +136,3 @@ class LayerManagerPlanet {
      * Registra os Sistemas de Referência de Coordenadas (CRS) brasileiros mais utilizados no Proj4.
      */
 }
-
-composeFeatures(LayerManager, LayerManagerPlanet);

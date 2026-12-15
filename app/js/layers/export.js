@@ -1,5 +1,7 @@
+import { IDEConfig } from '../config/app-config.js';
+
 /** LayerManager: export. */
-class LayerManagerExport {
+export class LayerManagerExport {
     async exportarSHP(idCamada) {
         const layerGroup = this.camadasInstancias[idCamada];
         if (!layerGroup) return alert("Camada não encontrada.");
@@ -184,5 +186,3 @@ class LayerManagerExport {
      * @param {boolean} modoImpressao - True para ampliar ícones para impressão; False para restaurar tamanho de tela.
      */
 }
-
-composeFeatures(LayerManager, LayerManagerExport);

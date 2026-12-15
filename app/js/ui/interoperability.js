@@ -1,5 +1,5 @@
 /** UIController: interoperability. */
-class UIControllerInteroperability {
+export class UIControllerInteroperability {
     abrirModalInteroperabilidade() {
         const html = `
             <div id="modal-interop" class="fixed inset-0 z-[1000] flex items-center justify-center bg-black/70 backdrop-blur-md animate-fade-in p-4">
@@ -280,5 +280,3 @@ class UIControllerInteroperability {
        MÓDULO DE DADOS ESPACIAIS RASTER: PROGRAMA BRASIL M.A.I.S. / PLANET
        ========================================================================= */
 }
-
-composeFeatures(UIController, UIControllerInteroperability);

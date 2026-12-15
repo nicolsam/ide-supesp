@@ -1,5 +1,7 @@
+import { IDEConfig } from '../config/app-config.js';
+
 /** LayerManager: selection. */
-class LayerManagerSelection {
+export class LayerManagerSelection {
     configurarInteracao(layer, feature, config, isPonto) {
         if (!isPonto) {
             layer._baseStyle = {
@@ -362,5 +364,3 @@ class LayerManagerSelection {
 
     // --- Módulo de Exportação / Downloads Preconizados na IDE-SUPESP ---
 }
-
-composeFeatures(LayerManager, LayerManagerSelection);

@@ -21,13 +21,13 @@ localStorage não é cofre: scripts da mesma origem podem acessá-lo e não há 
 
 ## Dados e comunicações
 
-Mapas-base Esri, fontes Google, bibliotecas CDN, Nominatim e serviços informados pelo usuário recebem requisições do navegador. Consultas de endereço são enviadas ao Nominatim. Arquivos selecionados são lidos por FileReader no navegador; não há endpoint próprio de upload. Exportações criam arquivos locais via Blob/download.
+O navegador carrega bibliotecas de frontend e a fonte Inter da própria aplicação. Mapas-base Esri, Nominatim e serviços informados pelo usuário ainda recebem requisições externas. Consultas de endereço são enviadas ao Nominatim. Arquivos selecionados são lidos por FileReader no navegador; não há endpoint próprio de upload. Exportações criam arquivos locais via Blob/download.
 
 Propriedades das feições são utilizadas em HTML de popups, painéis e relatórios. Não há política central de sanitização implementada. A avaliação e correção de conteúdo não confiável são uma pendência de segurança, especialmente para arquivos e WFS externos. Não foi executado teste de intrusão.
 
 ## Logs e auditoria
 
-`console.log`, `console.warn` e `console.error` auxiliam diagnóstico local. Não constituem trilha persistente com usuário, IP, operação e retenção. A hospedagem pode produzir logs HTTP, mas não está configurada ou comprovada neste repositório.
+`console.log`, `console.warn` e `console.error` auxiliam o diagnóstico local. Na imagem Docker, o Nginx escreve na saída padrão data/hora, método, caminho sem parâmetros de consulta, status e bytes enviados. A rota de saúde é excluída desse log. Os erros vão para a saída de erro e podem conter detalhes da requisição. Cabe à infraestrutura revisar também os logs do proxy e definir acesso, coleta, rotação e retenção.
 
 Eventos de login, senha, MFA e privilégios não se aplicam ao cliente atual por ausência de contas próprias. Auditoria de importação, exportação ou consulta não existe como histórico central. Não declarar atendimento desses requisitos no formulário.
 

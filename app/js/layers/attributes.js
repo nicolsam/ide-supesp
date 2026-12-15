@@ -1,5 +1,7 @@
+import { IDEConfig } from '../config/app-config.js';
+
 /** LayerManager: attributes. */
-class LayerManagerAttributes {
+export class LayerManagerAttributes {
     formatarLabel(campo) {
         if (!campo) return '';
         const kLow = String(campo).toLowerCase().trim();
@@ -208,5 +210,3 @@ class LayerManagerAttributes {
         `;
     }
 }
-
-composeFeatures(LayerManager, LayerManagerAttributes);

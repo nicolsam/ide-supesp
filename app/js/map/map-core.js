@@ -1,9 +1,11 @@
+import { IDEConfig } from '../config/app-config.js';
+
 /**
  * Núcleo do Mapa - Gerencia a instância do Leaflet, Mapas Base, Escala Gráfica
  * e Ferramentas Cartográficas (Geocodificador de Endereços e Coordenadas).
  */
 
-class MapCore {
+export class MapCore {
     constructor(mapContainerId) {
         let centro = IDEConfig.mapa.centroInicial;
         let zoom = IDEConfig.mapa.zoomInicial;

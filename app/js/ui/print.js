@@ -1,5 +1,7 @@
+import { IDEConfig } from '../config/app-config.js';
+
 /** UIController: print. */
-class UIControllerPrint {
+export class UIControllerPrint {
     setModoEnquadramento(modo) {
         this.modoEnquadramento = modo;
         const btnPaisagem = document.getElementById('btn-modo-paisagem');
@@ -574,5 +576,3 @@ class UIControllerPrint {
         }, 150);
     }
 }
-
-composeFeatures(UIController, UIControllerPrint);

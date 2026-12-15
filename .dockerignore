@@ -1,0 +1,16 @@
+**
+!package.json
+!package-lock.json
+!vite.config.js
+!tailwind.config.cjs
+!docker/default.conf
+!app/index.html
+!app/assets/images/*.png
+!app/assets/images/*.jpg
+!app/assets/images/*.ico
+!app/styles/*.css
+!app/vendor/*.css
+!app/vendor/*.js
+!app/js/**/*.js
+!app/data/generated/camadas-data.js
+!app/data/standard/*.geojson

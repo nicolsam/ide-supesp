@@ -1,5 +1,5 @@
 /** Attach feature methods without changing class descriptors or public APIs. */
-function composeFeatures(target, feature) {
+export function composeFeatures(target, feature) {
     const descriptors = Object.getOwnPropertyDescriptors(feature.prototype);
     delete descriptors.constructor;
     for (const name of Object.keys(descriptors)) {

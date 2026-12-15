@@ -1,5 +1,8 @@
+import { IDEConfig } from '../config/app-config.js';
+import { LocalLayerSource } from '../data/local-layer-source.js';
+
 /** UIController: layer-panel. */
-class UIControllerLayerPanel {
+export class UIControllerLayerPanel {
     renderizarMenuCamadas() {
         const containerPontos = document.getElementById('grupo-pontos');
         const containerPoligonos = document.getElementById('grupo-poligonos');
@@ -274,5 +277,3 @@ class UIControllerLayerPanel {
         document.body.insertAdjacentHTML('beforeend', html);
     }
 }
-
-composeFeatures(UIController, UIControllerLayerPanel);

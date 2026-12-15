@@ -6,7 +6,7 @@ Problemas e dependências preexistentes foram registrados para evitar ampliar si
 |---|---|---|
 | WFS sem paginação | Consulta 1.1.0/1.0.0 pode receber apenas o limite do servidor | Definir requisitos de volume e paginação em trabalho próprio |
 | Fallback automático WFS → WMS | Mantido; a imagem não equivale a dados vetoriais para filtros/exportação | Avaliar mudança explícita de comportamento |
-| Dependências CDN sem versão | Tailwind, shpjs e toGeoJSON podem mudar externamente | Homologar versões e estratégia de distribuição |
+| Serviços externos | Mapas-base, geocodificação e geosserviços continuam sujeitos à disponibilidade da rede | Testar a conectividade dos navegadores em cada ambiente |
 | Pacote de dados volumoso | Aproximadamente 30 MB de texto; carregado integralmente no navegador | Medir necessidade de otimização separadamente |
 | Credenciais no navegador | localStorage/query strings não oferecem guarda confidencial | Definir arquitetura de acesso para serviços restritos |
 | Conteúdo externo em HTML | Não há sanitização central de propriedades | Avaliar tratamento de conteúdo não confiável |
