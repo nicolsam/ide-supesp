@@ -1,7 +1,7 @@
 // Execute na raiz do repositório com o contêiner publicado apenas em loopback.
 const assert = require('node:assert/strict');
-const { execFileSync } = require('node:child_process');
-const { readFileSync } = require('node:fs');
+const { readFileSync, readdirSync } = require('node:fs');
+const { join, relative, sep } = require('node:path');
 
 const port = Number(process.argv[2] || 8080);
 const base = new URL(`http://127.0.0.1:${port}/`);
@@ -14,12 +14,14 @@ const get = (path, headers = {}) => fetch(new URL(path, base), {
 async function main() {
   const health = await get('/healthz');
   assert.equal(health.status, 200);
-  assert.ok(Buffer.from(await health.arrayBuffer()).equals(readFileSync('app/index.html')), '/healthz');
-  const files = execFileSync('git', ['ls-files', '-z', 'app/'], { encoding: 'utf8' })
-    .split('\0').filter(Boolean);
-  assert.ok(files.includes('app/index.html'));
+  assert.ok(Buffer.from(await health.arrayBuffer()).equals(readFileSync('dist/index.html')), '/healthz');
+  const files = readdirSync('dist', { recursive: true, withFileTypes: true })
+    .filter(entry => entry.isFile())
+    .map(entry => join(entry.parentPath, entry.name));
+  assert.ok(files.includes(join('dist', 'index.html')));
   for (const file of files) {
-    const path = file === 'app/index.html' ? '/' : file.slice('app'.length);
+    const name = relative('dist', file).split(sep).map(encodeURIComponent).join('/');
+    const path = name === 'index.html' ? '/' : '/' + name;
     const response = await get(path);
     assert.equal(response.status, 200, path);
     assert.ok(Buffer.from(await response.arrayBuffer()).equals(readFileSync(file)), path);
@@ -35,12 +37,12 @@ async function main() {
     }
   }
   for (const path of ['/data/standard/ausente.geojson', '/.env', '/.git/config',
-    '/README.md', '/docs/operacao.md', '/docker/default.conf', '/app/index.html', '/50x.html']) {
+    '/README.md', '/docs/operacao.md', '/docker/default.conf', '/app/index.html', '/package.json', '/js/bootstrap.js', '/50x.html']) {
     const response = await get(path);
     assert.equal(response.status, 404, path);
     await response.body.cancel();
   }
-  console.log(`OK HTTP, gzip, GeoJSON, 404 e conteúdo de ${files.length} arquivos de app/.`);
+  console.log(`OK HTTP, gzip, GeoJSON, 404 e conteúdo de ${files.length} arquivos de dist/.`);
 }
 
 main().catch(error => { console.error(error); process.exitCode = 1; });

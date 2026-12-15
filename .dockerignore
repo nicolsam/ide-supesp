@@ -1,4 +1,8 @@
 **
+!package.json
+!package-lock.json
+!vite.config.js
+!tailwind.config.cjs
 !docker/default.conf
 !app/index.html
 !app/assets/images/*.png
