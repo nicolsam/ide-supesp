@@ -7,21 +7,13 @@
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
     <title>WebGIS IDE - SUPESP / DIESP</title>
-    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+    <link vite-ignore rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
 
-    <!-- Tailwind CSS (via CDN para estilização dinâmica) -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="js/config/tailwind-config.js"></script>
-
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-    <!-- Leaflet CSS -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <link rel="stylesheet" href="vendor/MarkerCluster.css" />
-    <link rel="stylesheet" href="vendor/MarkerCluster.Default.css" />
-
+    <link vite-ignore rel="stylesheet" href="vendor/leaflet/leaflet.css">
+    <link rel="stylesheet" href="vendor/MarkerCluster.css">
+    <link rel="stylesheet" href="vendor/MarkerCluster.Default.css">
     <link rel="stylesheet" href="styles/app.css">
+    <link rel="stylesheet" href="styles/tailwind.css">
 </head>
 <body class="relative w-screen h-screen overflow-hidden bg-brand-dark text-white selection:bg-brand-orange selection:text-white">
 
@@ -71,7 +63,7 @@
         <div class="p-3.5 border-b border-brand-border bg-gradient-to-r from-brand-green to-brand-dark/95 flex flex-col gap-1 flex-shrink-0">
             <div class="flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3 flex-1 min-w-0">
-                    <img src="assets/images/Corporate_icon_IDE_SUPESP.png" alt="Logomarca IDE-SUPESP" class="h-20 w-auto object-contain shrink-0 drop-shadow-xl">
+                    <img vite-ignore src="assets/images/Corporate_icon_IDE_SUPESP.png" alt="Logomarca IDE-SUPESP" class="h-20 w-auto object-contain shrink-0 drop-shadow-xl">
                     <div class="min-w-0 flex-1">
                         <h1 class="text-2xl font-black tracking-wider uppercase select-none leading-none" style="color: #f97316; text-shadow: 0 2px 5px rgba(0,0,0,0.85);">
                             IDE-SUPESP
@@ -511,22 +503,22 @@
 
         <!-- Widget de Logomarcas Institucionais do Mapa Digital (Canto Inferior Direito - Dobro do Tamanho sobrepondo attribution) -->
         <div id="map-institutional-logos" class="absolute bottom-3 right-3 z-[999] bg-white/95 hover:bg-white backdrop-blur-md px-4 py-2 rounded-xl shadow-2xl border border-black/15 flex items-center gap-4 transition-all no-print pointer-events-auto" title="IDE-SUPESP | DIESP | Governo do Estado do Ceará">
-            <img src="assets/images/DIESP_nano_v3.jpg" alt="Logo DIESP" class="h-12 w-auto object-contain rounded drop-shadow-sm" title="Diretoria de Estratégia de Segurança Pública">
+            <img vite-ignore src="assets/images/DIESP_nano_v3.jpg" alt="Logo DIESP" class="h-12 w-auto object-contain rounded drop-shadow-sm" title="Diretoria de Estratégia de Segurança Pública">
             <div class="h-9 w-[1px] bg-gray-300"></div>
-            <img src="assets/images/Logo_supesp.png" alt="Logo SUPESP" class="h-12 w-auto object-contain rounded drop-shadow-sm" title="Superintendência de Pesquisa e Estratégia de Segurança Pública">
+            <img vite-ignore src="assets/images/Logo_supesp.png" alt="Logo SUPESP" class="h-12 w-auto object-contain rounded drop-shadow-sm" title="Superintendência de Pesquisa e Estratégia de Segurança Pública">
             <div class="h-9 w-[1px] bg-gray-300"></div>
-            <img src="assets/images/Logo_governo%20estado.png" alt="Governo do Estado do Ceará" class="h-12 w-auto object-contain rounded drop-shadow-sm" title="Governo do Estado do Ceará">
+            <img vite-ignore src="assets/images/Logo_governo%20estado.png" alt="Governo do Estado do Ceará" class="h-12 w-auto object-contain rounded drop-shadow-sm" title="Governo do Estado do Ceará">
         </div>
 
         <!-- Folha 1 da Impressão (Na tela normal, atua como container do mapa full-screen) -->
         <div id="print-sheet-1" class="w-full h-full relative print-sheet">
             <!-- Cabeçalho Oficial da Folha 1: Apenas as logomarcas centralizadas -->
             <div id="print-sheet-1-header" class="print-only print-header flex items-center justify-center gap-8 border-b-2 border-black pb-2 mb-1.5">
-                <img src="assets/images/DIESP_nano_v3.jpg" alt="Logo DIESP" class="h-10 w-auto object-contain">
+                <img vite-ignore src="assets/images/DIESP_nano_v3.jpg" alt="Logo DIESP" class="h-10 w-auto object-contain">
                 <div class="h-8 w-[1px] bg-gray-300"></div>
-                <img src="assets/images/Logo_supesp.png" alt="Logo SUPESP" class="h-9 w-auto object-contain">
+                <img vite-ignore src="assets/images/Logo_supesp.png" alt="Logo SUPESP" class="h-9 w-auto object-contain">
                 <div class="h-8 w-[1px] bg-gray-300"></div>
-                <img src="assets/images/Logo_governo%20estado.png" alt="Governo do Estado do Ceará" class="h-9 w-auto object-contain">
+                <img vite-ignore src="assets/images/Logo_governo%20estado.png" alt="Governo do Estado do Ceará" class="h-9 w-auto object-contain">
             </div>
 
             <!-- Título Oficial Cartográfico da Folha 1 (Vem antes do frame do mapa) -->
@@ -605,49 +597,17 @@
         <div id="print-additional-sheets" class="print-only"></div>
     </main>
 
-    <!-- Scripts -->
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- Os plugins clássicos compartilham a mesma instância global do Leaflet. -->
+    <script vite-ignore src="vendor/leaflet/leaflet.js"></script>
+    <script vite-ignore src="vendor/leaflet.markercluster.js"></script>
+    <script vite-ignore src="vendor/leaflet.featuregroup.subgroup.js"></script>
+    <script vite-ignore src="vendor/geopackage.min.js"></script>
+    <script vite-ignore src="vendor/shpwrite.js"></script>
+    <script vite-ignore src="vendor/proj4.js"></script>
+    <script vite-ignore src="vendor/georaster.browser.bundle.min.js"></script>
+    <script vite-ignore src="vendor/georaster-layer-for-leaflet.min.js"></script>
 
-    <!-- MarkerCluster e SubGroup para Agrupamento Inteligente por Escala -->
-    <script src="vendor/leaflet.markercluster.js"></script>
-    <script src="vendor/leaflet.featuregroup.subgroup.js"></script>
-
-    <!-- Módulos Extras para Interoperabilidade e Visualização Avançada -->
-    <script src="https://unpkg.com/shpjs@latest/dist/shp.js"></script>
-    <script src="https://unpkg.com/@tmcw/togeojson"></script>
-    <script src="vendor/geopackage.min.js"></script>
-    <script src="vendor/shpwrite.js"></script>
-
-    <!-- Suporte a Projeções e Dados Raster Georreferenciados (GeoTIFF / Georaster / Proj4) -->
-    <script src="vendor/proj4.js"></script>
-    <script src="vendor/georaster.browser.bundle.min.js"></script>
-    <script src="vendor/georaster-layer-for-leaflet.min.js"></script>
-
-    <!-- Módulos da Aplicação (IDE) com anti-cache v20260923_2 -->
-    <script src="data/generated/camadas-data.js"></script>
-    <script src="js/core/compose-features.js"></script>
-    <script src="js/config/layers.js"></script>
-    <script src="js/config/app-config.js"></script>
-    <script src="js/data/local-layer-source.js"></script>
-    <script src="js/map/map-core.js"></script>
-    <script src="js/map/authenticated-tiles.js"></script>
-    <script src="js/layers/layer-manager.js"></script>
-    <script src="js/layers/import.js"></script>
-    <script src="js/layers/ogc.js"></script>
-    <script src="js/layers/attributes.js"></script>
-    <script src="js/layers/selection.js"></script>
-    <script src="js/layers/export.js"></script>
-    <script src="js/layers/print.js"></script>
-    <script src="js/layers/planet.js"></script>
-    <script src="js/layers/raster.js"></script>
-    <script src="js/ui/ui-controller.js"></script>
-    <script src="js/ui/filters.js"></script>
-    <script src="js/ui/layer-panel.js"></script>
-    <script src="js/ui/interoperability.js"></script>
-    <script src="js/ui/planet.js"></script>
-    <script src="js/ui/raster-services.js"></script>
-    <script src="js/ui/raster-files.js"></script>
-    <script src="js/ui/print.js"></script>
-<script src="js/bootstrap.js"></script>
+    <script vite-ignore src="data/generated/camadas-data.js"></script>
+    <script type="module" src="js/bootstrap.js"></script>
 </body>
 </html>

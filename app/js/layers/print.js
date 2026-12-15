@@ -1,5 +1,7 @@
+import { IDEConfig } from '../config/app-config.js';
+
 /** LayerManager: print. */
-class LayerManagerPrint {
+export class LayerManagerPrint {
     ajustarSimbologiaImpressao(modoImpressao) {
         for (let id in this.camadasInstancias) {
             const layerGroup = this.camadasInstancias[id];
@@ -63,5 +65,3 @@ class LayerManagerPrint {
      * @returns {string} URL do tile Leaflet ({z}/{x}/{y})
      */
 }
-
-composeFeatures(LayerManager, LayerManagerPrint);

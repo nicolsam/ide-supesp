@@ -1,5 +1,8 @@
+import { IDEConfig } from '../config/app-config.js';
+import { LocalLayerSource } from '../data/local-layer-source.js';
+
 /** LayerManager: orchestration and shared state. Feature modules load before bootstrap. */
-class LayerManager {
+export class LayerManager {
     constructor(mapCore) {
         this.map = mapCore.getMap();
         this.camadasInstancias = {};

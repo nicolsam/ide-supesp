@@ -1,5 +1,7 @@
+import { IDEConfig } from '../config/app-config.js';
+
 /** UIController: raster-services. */
-class UIControllerRasterServices {
+export class UIControllerRasterServices {
     abrirModalGeoServicoRaster() {
         const antigo = document.getElementById('modal-geoservico-raster');
         if (antigo) antigo.remove();
@@ -529,5 +531,3 @@ class UIControllerRasterServices {
         alert("Credenciais aplicadas com sucesso! As imagens da camada estão sendo atualizadas.");
     }
 }
-
-composeFeatures(UIController, UIControllerRasterServices);

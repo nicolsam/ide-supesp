@@ -1,5 +1,5 @@
 /** UIController: raster-files. */
-class UIControllerRasterFiles {
+export class UIControllerRasterFiles {
     atualizarListaRasterExternosUI() {
         const container = document.getElementById('container-raster-externos');
         if (!container) return;
@@ -435,5 +435,3 @@ class UIControllerRasterFiles {
         }
     }
 }
-
-composeFeatures(UIController, UIControllerRasterFiles);

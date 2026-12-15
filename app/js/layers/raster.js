@@ -1,5 +1,5 @@
 /** LayerManager: raster. */
-class LayerManagerRaster {
+export class LayerManagerRaster {
     initProj4Defs() {
         if (typeof proj4 !== 'undefined') {
             // SIRGAS 2000 / UTM zone 24S (Oficial no Ceará e Nordeste)
@@ -378,5 +378,3 @@ class LayerManagerRaster {
         }
     }
 }
-
-composeFeatures(LayerManager, LayerManagerRaster);

@@ -1,9 +1,11 @@
+import { IDELayers } from './layers.js';
+
 /**
  * Configuração Global da Infraestrutura de Dados Espaciais (IDE)
  * Aqui são definidos os parâmetros de camadas, cores, dicionários de dados e metadados.
  */
 
-const IDEConfig = {
+export const IDEConfig = {
     // Cores padronizadas da instituição
     cores: {
         sspds: '#f97316', // Laranja

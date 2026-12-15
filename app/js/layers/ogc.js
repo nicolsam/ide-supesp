@@ -1,5 +1,5 @@
 /** LayerManager: ogc. */
-class LayerManagerOgc {
+export class LayerManagerOgc {
     normalizarUrlOGC(url) {
         if (!url) return '';
         let clean = url.trim();
@@ -145,5 +145,3 @@ class LayerManagerOgc {
         }
     }
 }
-
-composeFeatures(LayerManager, LayerManagerOgc);

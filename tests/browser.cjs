@@ -3,24 +3,20 @@ const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const http = require('node:http');
 const root = path.resolve(__dirname, '..');
 const out = path.join(root, 'test-results');
 fs.mkdirSync(out,{recursive:true});
-const mime={'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.geojson':'application/geo+json','.png':'image/png','.jpg':'image/jpeg','.ico':'image/x-icon'};
-const server=http.createServer((req,res)=>{
-  const name=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
-  const file=path.resolve(root,'app','.'+(name==='/'?'/index.html':name));
-  if(!file.startsWith(path.join(root,'app')+path.sep)){res.writeHead(403).end();return;}
-  fs.readFile(file,(err,data)=>{if(err){res.writeHead(404).end();return;}res.setHeader('Content-Type',mime[path.extname(file)]||'application/octet-stream');res.end(data);});
-});
 const fixture={type:'FeatureCollection',features:[{type:'Feature',properties:{nome:'Camada teste',risp:'RISP SUL'},geometry:{type:'Point',coordinates:[-39.3,-5.2]}}]};
 const report={runs:[],comparisons:[]};
 const remoteCache=new Map();
 async function inspect(browser,url,label) {
   const context=await browser.newContext({viewport:{width:1440,height:900},locale:'pt-BR'});
   const page=await context.newPage();
-  const errors=[],failedLocal=[],dialogs=[];
+  const errors=[],failedLocal=[],dialogs=[],externalAssets=[];
+  page.on('request', request => {
+    if (['script','stylesheet','font'].includes(request.resourceType()) &&
+        new URL(request.url()).origin !== new URL(url).origin) externalAssets.push(request.url());
+  });
   page.on('pageerror',e=>errors.push(e.message));
   page.on('dialog',async d=>{dialogs.push(d.message());await d.dismiss();});
   page.on('response',r=>{if(r.url().startsWith(url)&&r.status()>=400)failedLocal.push(r.url());});
@@ -34,6 +30,8 @@ async function inspect(browser,url,label) {
       } else await route.fulfill({contentType:'application/json',body:JSON.stringify(fixture)});
       return;
     }
+    // A suíte padrão independe da disponibilidade de mapas-base e CDNs.
+    if (!process.env.BASELINE_URL) return route.abort();
     try {
       if(!remoteCache.has(key)) {
         const response=await route.fetch();
@@ -115,17 +113,34 @@ async function inspect(browser,url,label) {
   await page.setViewportSize({width:390,height:844});await page.waitForTimeout(500);
   await page.evaluate(()=>{app.layerManager.map.stop();app.layerManager.map.setView([-5.2,-39.33],7,{animate:false});});
   await page.waitForTimeout(500);await snapshot('mobile');
+  if (label === 'refactored') {
+    const formats = await page.evaluate(async fixture => {
+      const manager = app.layerManager;
+      const kml = '<kml xmlns="http://www.opengis.net/kml/2.2"><Placemark><Point><coordinates>-39.3,-5.2</coordinates></Point></Placemark></kml>';
+      const zip = await window.shpwrite.zip(fixture, { outputType:'blob', compression:'DEFLATE' });
+      const counts = [];
+      for (const file of [new File([kml], 'teste.kml'), new File([zip], 'teste.zip')]) {
+        const {id} = await manager.adicionarCamadaExternaArquivo(file);
+        counts.push(manager.camadasInstancias[id].toGeoJSON().features.length);
+        manager.removerCamadaExterna(id);
+      }
+      return counts;
+    }, fixture);
+    assert.deepEqual(formats, [1,1]);
+    assert.deepEqual(externalAssets, []);
+  }
   assert.deepEqual(failedLocal,[]);assert.deepEqual(errors,[]);assert.deepEqual(dialogs,[]);
   await context.close();
   return {label,initial,imports,filtered,errors,failedLocal,dialogs};
 }
 (async()=>{
-  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  const { preview } = await import('vite');
+  const server = await preview({ preview: { port: 0 } });
   let browser;
   try {
     browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'msedge',headless:true});
     if(process.env.BASELINE_URL) report.runs.push(await inspect(browser,process.env.BASELINE_URL,'original'));
-    report.runs.push(await inspect(browser,`http://127.0.0.1:${server.address().port}/`,'refactored'));
+    report.runs.push(await inspect(browser,`http://127.0.0.1:${server.httpServer.address().port}/`,'refactored'));
     if(report.runs.length===2) {
       assert.deepEqual(report.runs[0].initial,report.runs[1].initial);
       for(const state of ['initial','collapsed','metadata','print','mobile']) {
@@ -136,6 +151,6 @@ async function inspect(browser,url,label) {
     report.success=true;console.log(JSON.stringify({success:true,runs:report.runs.map(r=>({label:r.label,layers:Object.keys(r.initial.layers).length,errors:r.errors,failedLocal:r.failedLocal})),comparisons:report.comparisons},null,2));
   } finally {
     fs.writeFileSync(path.join(out,'browser-report.json'),JSON.stringify(report,null,2));
-    if(browser)await browser.close();server.close();
+    if(browser)await browser.close();await server.close();
   }
 })().catch(e=>{console.error(e);process.exitCode=1;});

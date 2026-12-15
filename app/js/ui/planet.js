@@ -1,5 +1,7 @@
+import { IDEConfig } from '../config/app-config.js';
+
 /** UIController: planet. */
-class UIControllerPlanet {
+export class UIControllerPlanet {
     initRasterUI() {
         const selectMosaico = document.getElementById('select-mosaico-planet');
 
@@ -110,5 +112,3 @@ class UIControllerPlanet {
        (GeoTIFF, JP2, IMG, ECW e World Files)
        ========================================================================= */
 }
-
-composeFeatures(UIController, UIControllerPlanet);

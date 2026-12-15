@@ -1,5 +1,5 @@
 /** Institutional data: embedded bundle first, source GeoJSON as fallback. */
-const LocalLayerSource = {
+export const LocalLayerSource = {
     url(config) { return `data/standard/${config.arquivo}`; },
     async load(config) {
         const embedded = window.IDE_CAMADAS_DATA && window.IDE_CAMADAS_DATA[config.id];

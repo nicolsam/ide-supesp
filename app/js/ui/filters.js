@@ -1,5 +1,7 @@
+import { IDEConfig } from '../config/app-config.js';
+
 /** UIController: filters. */
-class UIControllerFilters {
+export class UIControllerFilters {
     popularFiltrosTerritoriais() {
         const containerRisp = document.getElementById('container-risp-checkboxes');
         const containerAis = document.getElementById('container-ais-checkboxes');
@@ -171,5 +173,3 @@ class UIControllerFilters {
         this.mapCore.limparBusca();
     }
 }
-
-composeFeatures(UIController, UIControllerFilters);
