@@ -16,6 +16,20 @@ Abra [http://127.0.0.1:8080](http://127.0.0.1:8080). O servidor deve ter `app/` 
 
 As credenciais padrão encontradas no código recebido foram removidas. Para recursos Planet/geosserviços protegidos, use os campos já existentes na interface com uma credencial autorizada. Não coloque credenciais no Git.
 
+## Validar com Docker
+
+Os servidores usam AMD64. Na raiz do repositório, use Docker com Buildx para gerar a imagem Linux dessa arquitetura. A opção `--load` deixa a imagem no Docker local. Para executar a imagem em uma máquina ARM64, o Docker precisa de emulação AMD64. A imagem inclui o Nginx e os arquivos da aplicação.
+
+```sh
+docker buildx build --platform linux/amd64 --load --build-arg APP_VERSION=0.1.0-local -t ide-supesp:0.1.0-local-amd64 .
+docker image inspect --format '{{.Os}}/{{.Architecture}}' ide-supesp:0.1.0-local-amd64
+docker run --platform linux/amd64 --rm --pull=never --read-only --tmpfs /tmp --cap-drop=ALL --security-opt=no-new-privileges -p 127.0.0.1:8080:8080 ide-supesp:0.1.0-local-amd64
+```
+
+Abra [http://127.0.0.1:8080](http://127.0.0.1:8080). Em outro terminal, rode `node tests/docker.cjs` com Node.js 22+ e Git. Encerre o contêiner com Ctrl+C. Esses comandos não enviam a imagem ao registry.
+
+Para uma entrega, [gere a imagem a partir do commit revisado](docs/operacao.md#build-de-entrega). No Portainer, `IDE_SUPESP_IMAGE` recebe a referência completa com a tag `vX.Y.Z` em produção ou `dev-X.Y.Z` em desenvolvimento. Consulte os [exemplos por ambiente](docs/operacao.md#imagem-por-ambiente).
+
 ## Estrutura
 
 ```text

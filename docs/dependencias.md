@@ -20,6 +20,10 @@ Nenhuma biblioteca de produção foi atualizada nesta refatoração. As dependê
 
 Também são serviços externos: mapas-base Esri, busca Nominatim, tiles Planet e URLs WFS/WMS/raster fornecidas pelo usuário. Condições de uso, credenciais e disponibilidade desses serviços não são determinadas pela licença do código local.
 
+## Servidor da imagem Docker
+
+O [Dockerfile](../Dockerfile) fixa a versão e o digest do índice multiplataforma do [Nginx sem privilégios de root](https://github.com/nginx/docker-nginx-unprivileged), variante Alpine Slim. A base fornece o usuário sem privilégios, a porta 8080 e o comando de inicialização. Ao atualizar a base, revise versão e digest juntos e repita os testes HTTP e de navegador.
+
 ## Pendências de distribuição
 
 O projeto não recebeu uma licença institucional de código/dados/imagens. Não foi atribuída uma licença presumida. Antes de redistribuir, o responsável deve confirmar titularidade, autorização de uso, versões/proveniência dos bundles e reunir seus avisos completos de licença, incluindo dependências transitivas. Arquivos `.LICENSE.txt` referenciados por bundles não foram inventados nem substituídos por avisos genéricos.

@@ -17,3 +17,22 @@ Execução em 19/11/2026, Windows, Edge headless e Playwright 1.62.1.
 Hashes das capturas e do RAR de origem: `evidencias-validacao.json`. Capturas, downloads e relatório detalhado ficam em `test-results/` (não versionados). Os scripts reproduzem a validação; a comparação exige servir separadamente a versão original.
 
 As diferenças iniciais de capturas de impressão/mapa foram eliminadas aguardando animações e carregamento de tiles; não houve alteração visual para ajustar os resultados. A homologação com amostras reais de todos os formatos e serviços autenticados permanece pendente conforme testes.md.
+
+## Validação local da imagem Docker em 14/12/2026
+
+- Imagem `ide-supesp:0.1.0-local` em Linux ARM64 com Nginx 1.30.9. O contêiner executou com UID 101, sistema de arquivos somente leitura e `/tmp` em memória. O Nginx aprovou a configuração e o Docker indicou estado `healthy`.
+- Os nove grupos de `npm test` e a equivalência das 21 camadas passaram. O [teste HTTP](../tests/docker.cjs) confirmou o conteúdo dos 63 arquivos versionados de `app/`, o tipo dos GeoJSON, a revalidação do pacote, a compressão e os retornos 404. O pacote de 30.284.281 bytes foi transferido em 10.064.852 bytes com gzip.
+- O Playwright com Chromium comparou a imagem ao servidor de desenvolvimento. Os dois carregaram as 21 camadas sem erro local ou exceção JavaScript e produziram cinco pares de capturas idênticas. Os serviços OGC dessa suíte são simulados.
+- `docker compose config` validou a composição do exemplo. O ensaio não incluiu envio ao registry, implantação no Portainer, proxy institucional ou acesso aos serviços reais do GeoServer.
+
+### Imagem para os servidores AMD64
+
+O Buildx gerou `ide-supesp:0.1.0-local-amd64` com `--platform linux/amd64 --load`. O Docker confirmou a plataforma e executou a imagem por emulação QEMU no host ARM64. O Nginx validou a configuração, o contêiner atingiu o estado `healthy` e o teste HTTP conferiu os 63 arquivos. No Chromium, as 21 camadas carregaram e os cinco pares de capturas ficaram idênticos aos do servidor de desenvolvimento. O Compose confirmou `platform: linux/amd64`. A execução nativa nos servidores da infraestrutura permanece pendente.
+
+## Revisão do fluxo em 15/12/2026
+
+- Os nove grupos de testes e a equivalência das 21 camadas passaram novamente. O Docker confirmou a identificação do WebGIS nos metadados da imagem AMD64.
+- A stack iniciou com Docker Compose e a imagem local sob emulação. Um proxy Nginx temporário acessou `ide-supesp:8080` pela rede Docker do ensaio. Somente o proxy publicou porta no host, limitada a `127.0.0.1`. O serviço ficou saudável, com UID 101, sistema de arquivos somente leitura, todas as capacidades Linux removidas e `no-new-privileges` ativo.
+- A raiz publicada continha exatamente os 63 arquivos versionados. Os testes HTTP pelo proxy confirmaram o conteúdo, gzip, 304 na revalidação, GeoJSON e 404. O Chromium carregou as 21 camadas sem erros locais e os cinco pares de capturas coincidiram.
+- Em uma cópia temporária do projeto, o [build de entrega](operacao.md#build-de-entrega) registrou a versão e a revisão de teste e excluiu um GeoJSON fictício fora do Git. As referências de desenvolvimento e produção foram verificadas com `docker compose config`.
+- Permanecem pendentes a execução nativa AMD64 e os testes do registry privado, Portainer, DNS, HTTPS e serviços geográficos institucionais. O proxy do ensaio usou HTTP local.

@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## Em desenvolvimento
+
+- Empacotamento do WebGIS em imagem Docker com Nginx sem privilégios de root, compressão e verificação de saúde.
+- Inclusão de teste HTTP e exemplo de stack para validação do fluxo GitLab Container Registry e Portainer.
+- Identificação da versão e revisão do WebGIS na imagem e instruções para gerar a entrega a partir de um commit revisado.
+
 ## 0.1.0 — 2026-11-19
 
 - Organização inicial do código recebido em `dados_webgis.rar`, em repositório próprio.

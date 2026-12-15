@@ -15,6 +15,16 @@ Os dois primeiros comandos não dependem da rede nem de pacotes npm. O teste de 
 
 Para Chromium instalado pelo Playwright, executar `npx playwright install chromium` e definir `BROWSER_CHANNEL=chromium`. A variável é de ambiente, sem edição do código.
 
+## Validação da imagem Docker
+
+Com o [contêiner local](../README.md#validar-com-docker) em execução, rode `node tests/docker.cjs` na raiz do repositório. Para outra porta local, passe o número como argumento. O teste usa Git e Node.js para comparar as respostas HTTP com todos os arquivos versionados de `app/`, inclusive os GeoJSON com acentos no nome. Também verifica o conteúdo de `/healthz`, a compressão do pacote, a resposta 304 à revalidação com ETag, o tipo dos GeoJSON e respostas 404.
+
+Para comparar a imagem com o servidor de desenvolvimento usando Chromium em um shell POSIX, execute o comando abaixo após instalar as dependências do teste de navegador. Nesse uso, `original` identifica o contêiner e `refactored` identifica o servidor de teste local.
+
+```sh
+BROWSER_CHANNEL=chromium BASELINE_URL=http://127.0.0.1:8080/ npm run test:browser
+```
+
 ## Comparação com o original
 
 Opcionalmente servir a aplicação original em outra porta e definir `BASELINE_URL` para seu endereço. Exemplo PowerShell:

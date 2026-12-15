@@ -27,7 +27,7 @@ Propriedades das feições são utilizadas em HTML de popups, painéis e relató
 
 ## Logs e auditoria
 
-`console.log`, `console.warn` e `console.error` auxiliam diagnóstico local. Não constituem trilha persistente com usuário, IP, operação e retenção. A hospedagem pode produzir logs HTTP, mas não está configurada ou comprovada neste repositório.
+`console.log`, `console.warn` e `console.error` auxiliam o diagnóstico local. Na imagem Docker, o Nginx escreve na saída padrão data/hora, método, caminho sem parâmetros de consulta, status e bytes enviados. A rota de saúde é excluída desse log. Os erros vão para a saída de erro e podem conter detalhes da requisição. Cabe à infraestrutura revisar também os logs do proxy e definir acesso, coleta, rotação e retenção.
 
 Eventos de login, senha, MFA e privilégios não se aplicam ao cliente atual por ausência de contas próprias. Auditoria de importação, exportação ou consulta não existe como histórico central. Não declarar atendimento desses requisitos no formulário.
 
